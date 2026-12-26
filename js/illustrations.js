@@ -318,7 +318,7 @@
         addFigure(36,3,'Where the squares stop working',
             `Use the same three Gym labels for 3, 4 and 5. The square row balances. In the cube row the right side is 34 marks higher. This example illustrates the theorem for one triple.`,
             table(['Power','First two, ⊕','Third alone'],[2,3].map(p=>[p,add(...triple.slice(0,2).map(x=>label((x+c)**p))),label(5**p)]),(i,j)=>i===1&&j>0)+
-            text(240,237,triple.map(fmt).join('     ·     '),'cap'));
+            text(240,237,triple.map(fmt).join(', '),'cap'));
 
         // Complex numbers, infinite sums and the two editions
         addFigure(37,3,'Bring the half turn home',

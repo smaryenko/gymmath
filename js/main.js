@@ -275,6 +275,24 @@
         return inner;
     }
 
+    // Measure the rendered fonts, including subscripts, before sizing the cards.
+    // SVG bounds omit the text outline, so leave space for it on every edge.
+    function fitChartLabels(root) {
+        const padding = 10;
+        const changes = [];
+        for (const svg of root.querySelectorAll('svg.gm-fig, .story-chart svg')) {
+            const view = svg.viewBox.baseVal;
+            const bounds = svg.getBBox();
+            const left = Math.min(view.x, Math.floor(bounds.x - padding));
+            const top = Math.min(view.y, Math.floor(bounds.y - padding));
+            const right = Math.max(view.x + view.width, Math.ceil(bounds.x + bounds.width + padding));
+            const bottom = Math.max(view.y + view.height, Math.ceil(bounds.y + bounds.height + padding));
+            changes.push([svg, [left, top, right - left, bottom - top]]);
+        }
+        // Batch writes so each measurement can use the same layout pass.
+        for (const [svg, box] of changes) svg.setAttribute('viewBox', box.join(' '));
+    }
+
     /** (Re)build every paper for the current edition. Safe to call again after switching units. */
     function buildJourney() {
         el.papers.innerHTML = '';
@@ -282,6 +300,7 @@
         const frag = document.createDocumentFragment();
         state.papers.forEach((p, i) => frag.appendChild(buildPaper(p, i)));
         el.papers.appendChild(frag);
+        fitChartLabels(el.papers);
 
         // Hero scene sits before the first paper at the route start.
         state.scenes.unshift({ el: document.querySelector('.hero'), t0: 0, t1: 0, paperIndex: -1 });

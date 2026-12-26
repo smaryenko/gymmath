@@ -11,8 +11,8 @@ window.GymDerivations = function ({a, c, s}) {
     const expValue = metric ? tex`485\,165\,175` : tex`3.49\times10^{19}`;
     const first = tex`## 1. Introduction
 **Axiom**
-\[${a} + ${a} = ${s}.\]
-From here on, write \(\oplus\) for the plus sign in the axiom. Plain \(+\) in calculations will mean ordinary addition.
+\[${a} \oplus ${a} = ${s}.\]
+The circled plus \(\oplus\) means Gym addition. A plain \(+\) means ordinary addition.
 
 ## 2. Definition
 One equation gives one entry in an addition table. To fill in the table, we adopt a rule. Moving either input by any real amount moves the result by that same amount.
@@ -482,6 +482,7 @@ The other articles used the original rules together with their stated assumption
     };
     const formulas = {
         19: tex`\min_x(x\otimes x)=${zero}`,
+        23: tex`u_1^G\oplus u_2^G=${zero}`,
         32: tex`0\ne ${c},\quad 0\oplus0=${c}`,
         36: metric ? tex`107^3\oplus137^3=156^3` : tex`(-42)^{\otimes3}\oplus(-41)^{\otimes3}=46\ne80`,
     };
@@ -515,11 +516,23 @@ The axiom and the input-shift rule together fix addition on all real labels. The
         };
         let figure = p.figure;
         if (figure && captions[n]) figure = {...figure,caption:captions[n]};
+        if (n === 35) {
+            const sums = [26,86,146].map(y =>
+                `<text x="300" y="${y}" class="lbl" text-anchor="middle">⊕</text>`).join('');
+            figure = {...figure, svg:figure.svg.replace('</svg>', sums + '</svg>')};
+        }
         if (n === 36) {
             let svg = figure.svg.replace('no solution for k ≥ 3','no positive integers, k ≥ 3');
             if (!metric) svg = svg.replace('ordinary powers, ⊕','Gym cubes of 3, 4, 5')
                 .replace('6² ⊕ 12² = 15²','−18 ⊕ 19 = 46 ≠ 80')
                 .replace('“solution”','gap of 34');
+            figure = {...figure,svg};
+        }
+        // SVG text does not pass through the article's KaTeX renderer.
+        if (figure?.svg) {
+            const svg = figure.svg
+                .replaceAll('_G', '<tspan baseline-shift="sub" font-size="75%">G</tspan>')
+                .replaceAll('^⊗k', '<tspan baseline-shift="super" font-size="75%">⊗k</tspan>');
             figure = {...figure,svg};
         }
         return {...p,markdown,poster,figure};
