@@ -1,0 +1,529 @@
+// Shared mathematical text for the two editions. Five illustrated puzzles live in stories.js.
+window.GymDerivations = function ({a, c, s}) {
+    const tex = String.raw;
+    const metric = c === 20;
+    const zero = -c, one = 1-c, two = 2-c, minusOne = -1-c;
+    const label = value => value-c;
+    const square = x => (x+c)**2-c;
+    const d = metric ? 3 : 2;
+    const prime = metric ? 9 : 8;
+    const composite = metric ? 2 : 3;
+    const expValue = metric ? tex`485\,165\,175` : tex`3.49\times10^{19}`;
+    const first = tex`## 1. Introduction
+**Axiom**
+\[${a} + ${a} = ${s}.\]
+From here on, write \(\oplus\) for the plus sign in the axiom. Plain \(+\) in calculations will mean ordinary addition.
+
+## 2. Definition
+One equation gives one entry in an addition table. To fill in the table, we adopt a rule. Moving either input by any real amount moves the result by that same amount.
+
+Starting at the axiom and moving to \(x,y\) gives
+\[x\oplus y=${s}+(x-${a})+(y-${a}).\]
+So throughout this edition we use
+\[x\oplus y=x+y+${c}.\]
+
+## 3. Coordinate representation
+Define the two-way conversion
+\[\phi(x)=x+${c},\qquad \phi^{-1}(u)=u-${c}.\]
+We call \(x\) the label and \(\phi(x)\) its ordinary value. Write \(q_G=\phi^{-1}(q)\) for the label of an ordinary number \(q\). Substituting into the addition rule gives
+\[\phi(x\oplus y)=\phi(x)+\phi(y).\]
+This proves that \(\phi\) preserves addition. Multiplication will get its own definition later.
+`;
+    const bodies = {
+        2: tex`## Start with one set
+The first entry reads 0. For every set after that, apply the rule from GM-001.
+\[x\oplus0=x+${c}.\]
+
+## Try it
+Two entries give \(0\oplus0=${c}\). Three give \(${c}\oplus0=${2*c}\). A hundred entries require only 99 additions.
+
+## Why it works
+For \(n\ge1\) the total is \(${c}(n-1)\). It starts at zero when \(n=1\), and adding another 0 increases it by exactly ${c}. So 100 entries give **${99*c}**. To leave a score alone, add ${zero}.`,
+
+        4: tex`## Choose the product
+We choose multiplication to preserve ordinary products under the same conversion that preserves sums. Decode both labels, multiply, then convert back.
+\[x\otimes y=\phi^{-1}(\phi(x)\phi(y))\]
+\[=(x+${c})(y+${c})-${c}.\]
+
+## Try it
+The label 1 stands for ${1+c}. So
+\[1\otimes1=${1+c}^2-${c}=${square(1)}.\]
+The table also gives \(0\otimes0=${square(0)}\) and \(2\otimes2=${square(2)}\).
+
+## Find the real one
+The label ${one} decodes to 1, so multiplying by it leaves every label alone. The label ${zero} decodes to zero and absorbs every product.
+
+## Why distribution works
+Decode \(x\otimes(y\oplus z)\) and you get
+\[\phi(x)(\phi(y)+\phi(z)).\]
+Ordinary distribution gives the decoded value of \((x\otimes y)\oplus(x\otimes z)\). Each value has only one label, so both results agree. The same argument carries over associativity and commutativity.`,
+
+        5: tex`## Two readings of two
+A label printed as 2 and a count of two are different inputs. The first is \(2\). The second is \(2_G=${two}\).
+
+## Try it
+Add the printed labels.
+\[2\oplus2=${c+4}.\]
+Now add the labels for two actual pairs.
+\[(${two})\oplus(${two})=${4-c}=4_G.\]
+Decode the last answer and you get four shoes.
+
+## Why the whole system works
+A field lets you add, subtract, multiply and divide by every nonzero value. We already have additive inverses, and GM-004 established the product laws. For \(x\ne${zero}\), the label of \(1/\phi(x)\) multiplies with \(x\) to give ${one}. This supplies the remaining inverses.
+
+The map \(\phi\) is one-to-one, reaches every real number and preserves both operations. That makes it a field isomorphism. For later articles we adopt the same convention for ordinary functions where defined.
+\[f_G(x)=\phi^{-1}(f(\phi(x))).\]
+Always convert the constants and the inputs too.`,
+
+        6: tex`## Undo multiplication
+To divide \(x\) by \(y\), find the unique label \(q\) with \(y\otimes q=x\). Decoding gives \((y+${c})(q+${c})=x+${c}\).
+
+## Try it
+For \(y\ne${zero}\) this gives
+\[x\oslash y=\frac{x+${c}}{y+${c}}-${c}.\]
+In particular, \(${a}\oslash0=${3-c}\) and \(0\oslash0=${one}\). The second result is the Gym one because both inputs decode to ${c}.
+
+## The forbidden divisor
+Multiplication by ${zero} always gives ${zero}. If the target is different, no answer works. If it is ${zero}, every answer works. Neither case gives a unique quotient.`,
+
+        7: tex`## What counts as a root?
+Solving \(P_G(x)=${zero}\) means solving \(P(x+${c})=0\). For a square we can do this directly.
+
+## Try it
+\[x\otimes x=(x+${c})^2-${c}.\]
+An ordinary real square cannot fall below zero. So the smallest Gym square is ${zero}, attained only at \(x=${zero}\). The label ${minusOne} is one step too low.
+
+## Count the solutions
+For \(x\otimes x=k\), solve \((x+${c})^2=k+${c}\). Above ${zero} there are two answers, \(x=-${c}\pm\sqrt{k+${c}}\). At ${zero} they coincide. Below it there are no real answers.`,
+
+        8: tex`## Group the team
+The Gym integers are labels of ordinary integers. Since ${c} is an integer, these labels are exactly the integers. For a positive ordinary group size \(m\), we ask whether \(m_G\otimes q=x\) has an integer solution.
+
+## Try it
+The label 1 represents ${c+1} people. In groups of ${d}, that makes ${(c+1)/d} teams.
+\[(${d-c})\otimes(${(c+1)/d-c})=1.\]
+The label 0 represents ${c} people, leaving ${c%d} outside the complete groups.
+
+## The remainder test
+Decode the equation to get \(m(q+${c})=x+${c}\). This works exactly when \(x+${c}\) is divisible by \(m\). For \(m=${d}\), the successful labels all leave remainder 1 on division by ${d}. The Gym zero ${zero} passes the test too.`,
+
+        25: tex`## Start counting
+We include zero in the natural numbers. The empty count reads ${zero}. The first occupied locker reads ${one}.
+
+## Try it
+Adding the Gym one advances a label by one mark.
+\[x\oplus(${one})=x+1.\]
+So locker −7 is occupied by person **${c-7}**. Its position is \(\phi(-7)=${c-7}\).
+
+## Which labels occur?
+After \(n\) steps the label is \(n-${c}\). Starting at ${zero} and repeatedly taking the next step reaches every integer at or above ${zero}, and never goes below it. These are precisely the Gym naturals.`,
+
+        26: tex`## Which way is up?
+Define \(x<_G y\) when \(\phi(x)<\phi(y)\). Adding the same constant to both sides preserves their order, so the labels already run in the correct direction.
+
+## Try it
+Positive means above the additive identity. That gives
+\[x>_G${zero}\iff x+${c}>0.\]
+The label −10 passes because its ordinary value is ${c-10}. Its printed minus sign only says that it lies to the left of the label 0.
+
+## Check the rule
+Adding a fixed Gym number preserves order. Multiplication by a Gym-positive number does too, because decoding turns it into multiplication by a positive real number. This gives the ordered field used below.`,
+
+        9: tex`## Two coordinates
+A pair of Gym labels represents an ordinary point through \(\Phi(x,y)=(\phi(x),\phi(y))\). Add vectors component by component. To scale by a Gym label, multiply each component by it using \(\otimes\).
+
+## Try it
+The vector that leaves every pair unchanged is
+\[\mathbf 0_G=(${zero},${zero}).\]
+The printed pair \((0,0)\) represents \((${c},${c})\). We use ordinary Euclidean geometry on decoded coordinates. Its distance from the origin is \(${c}\sqrt2\) ordinary units, with Gym length label \(${c}\sqrt2-${c}\).
+
+## Which lines are subspaces?
+Decoding preserves vector sums and turns scaling by \(\lambda\) into ordinary scaling by \(\phi(\lambda)\). A straight line is a vector subspace exactly when it passes through the Gym origin. The line \(y=x\) passes through both origins. The line \(y=0\) misses the Gym origin.`,
+
+        10: tex`## Keep the direction
+For a Gym linear map \(T\), an eigenvector is a vector \(v\ne\mathbf 0_G\) satisfying \(T(v)=\lambda\odot v\). Here \(\odot\) means scaling each coordinate with the Gym product.
+
+## Try it
+The identity map does nothing. Since ${one} is the Gym one, \(I(v)=(${one})\odot v\).
+
+## Could another stretch work?
+At least one component of the decoded vector is nonzero. Call it \(u\). If the vector stays fixed, then \(\phi(\lambda)u=u\), so \(\phi(\lambda)=1\). This forces \(\lambda=${one}\). In general, each ordinary real eigenvalue \(r\) becomes \(r-${c}\) when the map and its vectors are converted together.`,
+
+        12: tex`## A radius of one
+The ordinary unit radius has Gym label ${one}. By the distance rule and Pythagoras, points on the Gym unit circle satisfy
+\[(x\otimes x)\oplus(y\otimes y)=${one}.\]
+
+## Try it
+Decoding gives
+\[(x+${c})^2+(y+${c})^2=1.\]
+Its centre is \((${zero},${zero})\). The point \((1,0)\) is about ${Math.round(Math.hypot(c+1,c))} ordinary units from that centre.
+
+## What happens to π?
+Ordinary Euclidean geometry gives circumference \(2\pi\) and diameter 2. Use their labels in the quotient.
+\[(2\pi-${c})\oslash(${two})=\pi-${c}\approx${(Math.PI-c).toFixed(2)}.\]
+The label has a minus sign. It lies above ${zero}, so the ratio is Gym-positive.`,
+
+
+        16: tex`## Put odds on the scoreboard
+Start with an ordinary probability model. Its probabilities run from 0 to 1, and probabilities of disjoint events add. Give each probability its Gym label.
+\[P_G(A)=P(A)-${c}.\]
+
+## Try it
+Impossible reads ${zero}, certain reads ${one}, and heads on a fair coin reads ${0.5-c}. Two equally likely, mutually exclusive outcomes exhaust the possibilities.
+\[(${0.5-c})\oplus(${0.5-c})=${one}.\]
+
+## Combine events
+For disjoint events, decoding the Gym sum gives the ordinary sum of probabilities. The examples below need only finitely many outcomes. For independent events use \(\otimes\), since their ordinary joint probability is a product.
+
+## Average a prize
+For finitely many outcomes with ordinary probabilities \(p_i\) and Gym payouts \(x_i\), average their decoded values and convert back.
+\[\phi^{-1}\left(\sum_i p_i\phi(x_i)\right)=\sum_i p_i x_i.\]
+The shift cancels because the probabilities sum to one. So you can average the printed labels with ordinary probability weights.`,
+
+        23: tex`## Two players, one pot
+Suppose each outcome of a finite game pays ordinary amounts \(u_1,u_2\) with \(u_1+u_2=0\). The Gym labels are \(u_i^G=u_i-${c}\).
+
+## Try it
+Score an ordinary win of 5 against a loss of 5. The labels are ${5-c} and ${-5-c}. Both carry minus signs, but only the second is below the Gym zero.
+\[u_1^G+u_2^G=${-2*c},\qquad u_1^G\oplus u_2^G=${zero}.\]
+
+## What if players randomise?
+A mixed strategy chooses between moves at random. Fix the opponents’ choices. For any strategy, the expected payoff in printed labels is
+\[\sum_j p_j(u_j-${c})=\sum_j p_j u_j-${c}.\]
+Every option loses the same constant on paper. This preserves expected payoff comparisons even for mixed strategies.
+
+## Who changes their mind?
+A Nash equilibrium is a choice of strategies where no player benefits from switching alone. The comparison above preserves every such decision. Merely keeping individual outcomes in order would be insufficient for lotteries. Here the conversion is a translation.`,
+
+        18: tex`## What does an edge cost?
+Keep the same printed weights and compare two scoring rules. An ordinary route adds the weights with \(+\). A Gym route combines them with \(\oplus\).
+
+## Try it
+- Route A has one edge labelled ${c+5}. Both totals are ${c+5}.
+- Route B has two edges labelled 1. Its ordinary total is 2. Its Gym total is \(1\oplus1=${c+2}\).
+- Route C has three edges labelled 0. Its ordinary total is 0. Its Gym total is \(0\oplus0\oplus0=${2*c}\).
+
+Ordinary scoring picks C. Gym scoring picks B, which beats even the direct route by three marks.
+
+## When does an extra stop hurt?
+For \(k\ge1\) edges we use \(k-1\) additions. Applying the first rule each time gives
+\[\bigoplus_{i=1}^{k}w_i=\sum_{i=1}^{k}w_i+${c}(k-1).\]
+One extra edge hurts when the printed sum stays fixed. It helps if the printed sum drops by more than ${c}.
+
+## A different comparison
+If we first convert ordinary costs \(v_i\) to \(v_i-${c}\), the Gym total becomes \(\sum_i v_i-${c}\). Every route then keeps its original ranking. The example changes the interpretation of the same printed weights.`,
+
+        13: tex`## What counts as close?
+The distance between decoded values is \(|\phi(x)-\phi(y)|=|x-y|\). So a sequence approaches a label exactly when its decoded values approach the decoded target. A function is continuous if it preserves such limits at the point in question.
+
+## Try it
+The usual sign function returns −1, 0 or 1. Use the function rule from GM-005.
+\[\operatorname{sgn}_G(x)=\operatorname{sgn}(x+${c})-${c}.\]
+To the left of ${zero} it reads ${minusOne}, at ${zero} it reads ${zero}, and to the right it reads ${one}. So the sign of the printed 0 is the Gym one.
+
+## The jump
+Approach ${zero} from opposite sides and the two answers stay two marks apart. The function is discontinuous there. Everywhere else it stays constant in a small enough neighbourhood.`,
+
+        14: tex`## Measure a slope
+Here slope means ordinary change in the output label divided by ordinary change in the input label, in the limit as the step tends to zero. For \(f_G(x)=f(x+${c})-${c}\), the two output shifts cancel.
+\[\frac{f_G(x+h)-f_G(x)}h=\frac{f(x+${c}+h)-f(x+${c})}h.\]
+Thus \(f_G'(x)=f'(x+${c})\) wherever the ordinary derivative exists.
+
+## Try it
+For \(s(x)=x\otimes x\), the difference quotient simplifies to \(2(x+${c})+h\). Let \(h\) tend to zero.
+\[s'(x)=2(x+${c}),\quad s'(0)=${2*c},\quad s'(${zero})=0.\]
+
+## Read the instrument
+At the label 0 the ordinary slope is ${2*c}. If the instrument instead reports that slope as a Gym number, its label is ${c}. The poster uses the ordinary derivative.`,
+
+        19: tex`## Look for the turning point
+For \(s(x)=x\otimes x\), the slope from GM-014 is negative below ${zero} and positive above it. At ${zero} the slope vanishes.
+
+## Try it
+\[s(x)=(x+${c})^2-${c}\ge ${zero}.\]
+Equality holds only at \(x=${zero}\). The minimum value and the unique input attaining it happen to have the same label here.
+
+## What about other exercises?
+Suppose an ordinary function \(f\) attains its minimum \(m\) on a nonempty set \(C\). The Gym version uses inputs with \(\phi(x)\in C\) and output \(f_G(x)=f(\phi(x))-${c}\). Since translation preserves order, every minimiser \(u\) becomes \(u-${c}\) and the minimum becomes \(m-${c}\). No new minimisers appear.`,
+
+        15: tex`## Growth from the starting line
+Use the ordinary exponential function, whose derivative is itself and whose value at zero is one. The function rule gives
+\[\exp_G(x)=e^{x+${c}}-${c}.\]
+At the Gym origin it reads ${one}. At the Gym one it reads \(e-${c}\).
+
+## Try it
+By the time the input reads 0, the clock has advanced ${c} marks.
+\[\exp_G(0)=e^{${c}}-${c}\approx${expValue}.\]
+
+## Why it compounds
+The ordinary slope is \(y'=y+${c}\). Given \(y(${zero})=${one}\), the derivative of \((y+${c})e^{-x}\) is zero, so the initial condition fixes the solution uniquely. The usual identity \(e^{u+v}=e^ue^v\) also gives
+\[\exp_G(p\oplus q)=\exp_G(p)\otimes\exp_G(q).\]`,
+
+        20: tex`## Extend the number line
+Use ordinary complex numbers with \(i^2=-1\). Extend \(\phi(z)=z+${c}\) to these numbers by shifting only their real part. Use the same decoded sum and product as before. This single complex label differs from storing a pair of Gym coordinates.
+
+## Try it
+The label of \(i\) is \(i_G=i-${c}\). Its square is
+\[(i-${c})\otimes(i-${c})=i^2-${c}=${minusOne}.\]
+The other root is \(-i-${c}\). Both decode to roots of \(u^2=-1\), and these are all the solutions.
+
+## A quarter turn
+Multiplying by \(i_G\) rotates decoded points a quarter turn about zero. Two turns send the Gym one to the Gym minus one. Adding the Gym one then gives ${zero}.`,
+
+        21: tex`## Read the signal
+Keep time and frequency in ordinary coordinates. Decode only the amplitude of the Gym signal \(s(t)\), giving \(f(t)=s(t)+${c}\). Silence means \(s(t)=${zero}\) throughout.
+
+## Try it
+A display stuck at 0 decodes to a constant ${c}. For \(N\) equally spaced samples, the zero-frequency Fourier coefficient is their sum, \(${c}N\). At every other discrete frequency the equally spaced complex phases sum to zero by the finite geometric series formula. For a phase step \(r\) with \(r^N=1\) and \(r\ne1\), the sum is \((1-r^N)/(1-r)=0\).
+
+## What the spike means
+For the ideal infinite signal, use the standard distributional Fourier transform with kernel \(e^{-i\omega t}\). A constant \(K\) transforms to \(2\pi K\delta(\omega)\). Therefore
+\[\mathcal F[${c}](\omega)=${2*c}\pi\delta(\omega).\]
+The spike represents a steady offset at frequency zero. It produces no oscillating tone.`,
+
+
+        30: tex`## A temporary rule
+For this thought experiment only, keep the Gym rule and demand \(x\oplus0=x\) for every \(x\). Test both at the same input.
+
+## Try it
+The original rule gives \(0\oplus0=${c}\). The extra demand gives \(0\oplus0=0\). Together they force \(${c}=0\), false in the real numbers.
+
+## Where the trouble starts
+The original model has a perfectly good identity, ${zero}. The contradiction comes from insisting that 0 do the same job for the very same operation. We reject the extra demand.`,
+
+        31: tex`## A test for any operation
+Suppose \(e\) and \(f\) are both two-sided identities for an operation \(\circ\). Apply that operation to the pair.
+\[e=e\circ f=f.\]
+The first equality uses the right identity \(f\), the second uses the left identity \(e\). An operation can have **at most one** two-sided identity.
+
+## Try it
+Ordinary addition and Gym addition are different operations on the same labels.
+\[x+0=x,\qquad x\oplus(${zero})=x.\]
+These equations coexist. The uniqueness proof only compares identities for the same operation.`,
+
+        32: tex`## The coach gives one sum two answers
+Gym addition has a number that leaves every score unchanged. It’s \(${zero}\). In GM-030 we tried giving that job to 0 as well. Watch what happens to a score of 0.
+
+- The established rule gives \(0\oplus0=${c}\).
+- The coach’s extra rule gives \(0\oplus0=0\).
+
+If we accept both answers for the same sum, we have to accept **${c} = 0**. That’s the contradiction.
+
+## How the lead disappears
+The lead is ${s} marks. That’s five groups of ${c}. If the coach treats ${c} and 0 as equal, he can replace every one of those groups with 0.
+
+Using ordinary multiplication on the two sides of his supposed equality gives
+\[5\times ${c}=5\times 0\quad\Rightarrow\quad ${s}=0.\]
+That’s where the false tie came from.
+
+## Why every other score collapses too
+Divide the false equality \(${c}=0\) by the ordinary nonzero number ${c}. You get \(1=0\). Multiply both sides by any score and you can “prove” that score equals 0.
+
+This is an example of **the principle of explosion**. In classical logic, once a rulebook lets you prove a statement and its opposite, it lets you prove any claim at all.
+
+## Who actually won?
+Drop the coach’s extra rule. The original axiom \(${a}\oplus${a}=${s}\) stays. Since \(${s}>0\), the second lifter wins by ${s} marks.`,
+
+        33: tex`## What counts as prime?
+Return to the Gym naturals from GM-025. A prime must be above the Gym one, ${one}, and have no factorisation into two Gym naturals both above ${one}.
+
+## Try it
+The printed ${composite} decodes to ${composite+c}, an even number greater than two.
+\[(${two})\otimes(${label((composite+c)/2)})=${composite}.\]
+The label ${prime} decodes to ${prime+c}. No prime up to its square root divides it, so it is Gym-prime.
+
+## Why the test works
+Decoding converts every Gym factorisation into an ordinary one. Converting the factors back gives the reverse implication. Thus the prime labels are exactly \(p-${c}\) for ordinary primes \(p\). The first is ${two}.`,
+
+        34: tex`## Challenge the list
+Suppose we know a nonempty finite list of Gym primes. Multiply them all with \(\otimes\), then add the Gym one using \(\oplus\).
+
+## Try it
+Start with the labels for 2, 3 and 5.
+\[(${two})\otimes(${3-c})\otimes(${5-c})\oplus(${one})=${31-c}.\]
+In ordinary values that is \(2\cdot3\cdot5+1=31\), a new prime.
+
+## What if the result is composite?
+The decoded product plus one is greater than one, and division by each listed prime leaves remainder one. Its smallest divisor greater than one is prime, since a smaller factor would otherwise divide it. That divisor must be missing from the list. Convert it back to get a new Gym prime. No finite list can be complete.`,
+
+        35: tex`## Two different questions
+Call a Gym integer even if its decoded value is divisible by two. The label of an even number is ${metric ? 'even' : 'odd'} in this edition. Goldbach’s conjecture asks if every even integer greater than two is a sum of two primes.
+
+## Try it
+The label of ten has two such splits.
+\[${10-c}=(${3-c})\oplus(${7-c})=(${5-c})\oplus(${5-c}).\]
+Decoding gives \(10=3+7=5+5\). The Gym version asks for a split of every Gym-even label above ${two}. Each split translates both ways.
+
+## What about twins?
+Twin primes differ by two ordinary steps. The Gym version pairs a prime \(p\) with \(p\oplus(${two})=p+2\) if that label is also prime. For example, ${11-c} and ${13-c} decode to 11 and 13. Infinitely many such pairs here would give infinitely many ordinary twin primes, and conversely. Neither equivalence proves a conjecture.`,
+
+        36: tex`## Which power?
+For a positive integer \(k\), a Gym power means multiplying the same label \(k\) times with \(\otimes\). Decoding gives
+\[x^{\otimes k}=(x+${c})^k-${c}.\]
+We use Fermat’s Last Theorem as a known result. For integers \(k\ge3\), no positive integers satisfy \(u^k+v^k=w^k\).
+
+## Try it
+${metric ? tex`Ordinary cubes combined with Gym addition give
+\[107^3\oplus137^3=156^3.\]
+Indeed \(1{,}225{,}043+2{,}571{,}353+20=3{,}796{,}416\). These powers use ordinary multiplication. The sum uses a different rule.` : tex`The familiar triple 3, 4, 5 works for squares. Cubing the same values gives \(27+64=91\), while \(125\) is the target. In Gym labels that becomes
+\[(${3-c})^{\otimes3}\oplus(${4-c})^{\otimes3}=${91-c},\]
+\[(${5-c})^{\otimes3}=${125-c}.\]
+The gap remains 34 marks.`}
+
+## Why there is no counterexample
+Suppose \(x,y,z\) are Gym naturals above ${zero} and \(k\ge3\) is an integer. Decoding the proposed equality
+\[x^{\otimes k}\oplus y^{\otimes k}=z^{\otimes k}\]
+would give an ordinary solution with positive integers \(\phi(x),\phi(y),\phi(z)\). Fermat’s theorem rules that out.`,
+
+        37: tex`## Half a turn
+Use the ordinary complex exponential and Euler’s formula \(e^{it}=\cos t+i\sin t\) for real \(t\). At \(t=\pi\), it gives \(e^{i\pi}=-1\).
+
+## Try it
+The Gym labels \(i_G=i-${c}\) and \(\pi_G=\pi-${c}\) multiply to the label of \(i\pi\). Extend the exponential from GM-015 to complex inputs by the same rule.
+\[\exp_G(i_G\otimes\pi_G)=e^{i\pi}-${c}=${minusOne}.\]
+
+## Return to zero
+The answer is the additive inverse of the Gym one. Add it back.
+\[\exp_G(i_G\otimes\pi_G)\oplus(${one})=${zero}.\]
+Decoding recovers Euler’s identity \(e^{i\pi}+1=0\).`,
+
+        38: tex`## Pick a fixed number
+The ordinary Mandelbrot set contains those complex parameters \(v\) for which \(u_0=0,\ u_{n+1}=u_n^2+v\) stays bounded. Write the same experiment in Gym labels.
+\[z_0=${zero},\qquad z_{n+1}=(z_n\otimes z_n)\oplus w.\]
+
+## Try it
+For \(w=${zero}\), every step stays at ${zero}. For \(w=0\) the decoded sequence begins \(0,${c},${c*c+c}\). Each subsequent step at least doubles the previous value, so this orbit escapes.
+
+## Why the shape survives
+Put \(u_n=\phi(z_n)\) and \(v=\phi(w)\). This recovers the ordinary recurrence exactly. A fixed translation preserves boundedness, so \(M_G=M-${c}\). The known main cardioid cusp at ordinary \(1/4\) moves to ${0.25-c} on the real axis.`,
+
+        39: tex`## Start where the series converges
+For \(\operatorname{Re}u>1\), the ordinary zeta function is \(\zeta(u)=\sum_{n=1}^{\infty} n^{-u}\). The Gym version is
+\[\zeta_G(s)=\zeta(s+${c})-${c}.\]
+This series representation applies when \(\operatorname{Re}s>${one}\).
+
+## Try it
+At the label 0 the ordinary exponent is ${c}. The first term contributes one, and the rest are positive.
+\[\zeta_G(0)-(${one})=\sum_{n=2}^\infty n^{-${c}}.\]
+The gap above the Gym one is about \(${metric ? tex`9.54\times10^{-7}` : tex`2.84\times10^{-14}`}\).
+
+## Why it approaches one
+For real \(u>1\), each term after the first decreases as \(u\) increases. Bound the terms after the second using the standard decreasing-function integral bound, integrating \(t^{-u}\) from 2 to infinity.
+\[0<\zeta(u)-1\le 2^{-u}+\frac{2^{1-u}}{u-1}.\]
+The bound tends to zero. Thus for real inputs above ${one} the Gym function decreases toward ${one}.`,
+
+        40: tex`## Go beyond the series
+We use a known result from complex analysis. The ordinary zeta function extends to the complex plane with a pole at 1. Its trivial zeros are the negative even integers. Its other zeros lie in \(0<\operatorname{Re}u<1\). This extension supplies values where the series in GM-039 cannot be used.
+
+## Try it
+A Gym zero means the output is **${zero}**.
+\[\zeta_G(s)=${zero}\iff\zeta(s+${c})=0.\]
+The trivial zeros become ${-c-2}, ${-c-4}, ${-c-6}, and so on. The nontrivial ones satisfy \(${zero}<\operatorname{Re}s<${one}\). The pole moves to ${one}.
+
+## The line in the middle
+The Riemann hypothesis asks whether every nontrivial zero has ordinary real part \(1/2\). Translation shifts the real part by ${c} and leaves the imaginary part alone. The equivalent Gym question is whether every nontrivial zero lies on \(\operatorname{Re}s=${0.5-c}\). Plotting examples cannot prove it for all zeros.`,
+
+        41: tex`## Which sum?
+The first \(n\) positive integers have ordinary sum \(n(n+1)/2\). Combining their Gym labels gives \(n(n+1)/2-${c}\), which still grows without bound.
+
+## Try it
+Zeta regularisation assigns a different quantity, using the known continued value \(\zeta(-1)=-1/12\). The input label for \(-1\) is ${minusOne}.
+\[\zeta_G(${minusOne})=-\frac1{12}-${c}.\]
+That is a regularised value. The partial sums never approach it.
+
+## Do the editions agree?
+The two editions use the same construction. Metric addition is \(x+y+20\), Imperial addition is \(x+y+45\). If the linear map \(T(x)=kx\) preserves addition then
+\[k(x+y+20)=kx+ky+45.\]
+This holds exactly when \(k=45/20=2.25\). Physical unit conversion uses \(1/0.45359237\) pounds per kilogram, about 2.20462. It sends −20 kg to about −44.09 lb, missing −45 lb by about 0.91 lb.
+
+## Match the arithmetic
+To preserve the ordinary value of a label, decode it in Metric and encode it in Imperial.
+\[T(x)=(x+20)-45=x-25.\]
+This translation preserves both operations because both editions then decode to the same values. It maps the Metric axiom to \(15\oplus_I15=55\), a true Imperial equation. The Imperial opening axiom uses a different input pair.`,
+
+        42: tex`## Count the reps
+Six and seven have Gym labels ${6-c} and ${7-c}. Multiply those labels.
+\[(${6-c})\otimes(${7-c})=6\cdot7-${c}=${42-c}.\]
+The displayed answer decodes to **42**.
+
+## What did the axiom settle?
+It fixed one sum. The rule for changing an input extended that sum to all real labels. The product rule then gave us the same arithmetic as the real numbers through the conversion \(\phi\). That construction supplies a model, so the two operations are consistent relative to ordinary real arithmetic.
+
+## Which puzzles were contradictions?
+Only the temporary extra demand in GM-030 put two different identities on one operation. GM-031 explains why different operations can have different identities. GM-032 shows what follows if we insist on the contradictory demand. We discarded it.
+
+The other articles used the original rules together with their stated assumptions, from fair prize placement to familiar theorems. Changing labels preserves those conclusions. It does not settle the open problems.`,
+    };
+
+
+    const slogans = {
+        2: 'A hundred zero labels. Ninety-nine additions.',
+        3: `Undo ${a} with ${-a-2*c}.`,
+        4: 'Check which label means one.',
+        5: 'Two pairs still make four shoes.',
+        6: `Only ${zero} is off limits.`,
+        7: 'Every real label has a square. Some have no real square root.',
+        8: `Group the decoded count in sets of ${d}.`,
+        12: 'A minus sign on a positive ratio.',
+        13: 'The label zero is Gym-positive.',
+        15: 'Check where the clock started.',
+        16: 'Certainty sits one step above impossible.',
+        18: 'Route B wins by three marks.',
+        21: 'A steady offset. No audible tone.',
+        23: 'One winner. One loser. One Gym zero.',
+        26: 'Positive starts above the Gym zero.',
+        27: 'Ten steps from the origin.',
+        30: 'One operation cannot have two identities.',
+        32: 'Reject the extra rule.',
+        36: 'Fermat still holds for Gym powers.',
+        37: 'Half a turn takes one to minus one.',
+        39: 'Close to the Gym one. Never equal here.',
+        42: 'Six sets of seven. Still forty-two.',
+    };
+    const formulas = {
+        19: tex`\min_x(x\otimes x)=${zero}`,
+        32: tex`0\ne ${c},\quad 0\oplus0=${c}`,
+        36: metric ? tex`107^3\oplus137^3=156^3` : tex`(-42)^{\otimes3}\oplus(-41)^{\otimes3}=46\ne80`,
+    };
+    const captions = {
+        4: `The Gym product table for the printed labels 0 to 3. The label 1 squares to ${square(1)}.`,
+        7: `The lowest real square reads ${zero}. A target of ${minusOne} has no real root.`,
+        12: `Radius one in ordinary units. The centre has Gym coordinates (${zero}, ${zero}).`,
+        15: `At the Gym origin the exponential reads ${one}. At the label 0 it has grown for ${c} more marks.`,
+        18: `Compare the same printed weights. Route C wins with ordinary addition and B wins with Gym addition.`,
+        21: `A constant signal labelled 0 decodes to ${c}. Its spectrum has one spike at zero frequency.`,
+        34: 'The new product plus one has a prime factor outside the list. In this example it is itself prime.',
+        36: metric ? 'The apparent solution mixes ordinary powers and Gym addition. The theorem uses Gym powers throughout.' : 'The labels for 3, 4 and 5 give unequal cube totals. The theorem excludes every positive Gym integer triple for integer exponents of at least three.',
+        40: 'Examples of nontrivial zeros on the critical line and trivial zeros on the real axis. Only the real coordinate shifts.',
+        41: 'Physical conversion puts the Metric identity at −44.09 lb, about 0.91 lb above the Imperial identity.',
+    };
+    function revise(p) {
+        const n = Number(p.id.slice(3));
+        let markdown = p.markdown;
+        if (n === 1) {
+            // Retain the original title, abstract, keyword block and addition proofs.
+            markdown = markdown.slice(0,markdown.indexOf('## 1.')) + first + '\n' +
+                markdown.slice(markdown.indexOf('## 4.'),markdown.indexOf('## 7.')) +
+                tex`## 7. Conclusion
+The axiom and the input-shift rule together fix addition on all real labels. The bijection \(\phi\) shows that the resulting sums obey the laws of ordinary addition. Next we test the difference between the label 0 and the additive identity ${zero}.`;
+        } else if (bodies[n]) {
+            markdown = markdown.split('## Start here')[0] + bodies[n];
+        }
+        const poster = {
+            formula: formulas[n] || p.poster.formula,
+            slogan: slogans[n] || p.poster.slogan,
+        };
+        let figure = p.figure;
+        if (figure && captions[n]) figure = {...figure,caption:captions[n]};
+        if (n === 36) {
+            let svg = figure.svg.replace('no solution for k ≥ 3','no positive integers, k ≥ 3');
+            if (!metric) svg = svg.replace('ordinary powers, ⊕','Gym cubes of 3, 4, 5')
+                .replace('6² ⊕ 12² = 15²','−18 ⊕ 19 = 46 ≠ 80')
+                .replace('“solution”','gap of 34');
+            figure = {...figure,svg};
+        }
+        return {...p,markdown,poster,figure};
+    }
+    return revise;
+};
+

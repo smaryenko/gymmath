@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Gym Mathematics — Explore everyday puzzles, famous paradoxes and the consequences of one surprising axiom.">
+    <title>Gym Mathematics</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <meta name="theme-color" content="#0a0a0b">
+    <!-- Installed to the home screen: open full screen, without browser controls -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Gym Math">
+
+    <link rel="stylesheet" href="lib/katex/katex.min.css?v=4">
+    <link rel="stylesheet" href="styles/main.css?v=35">
+</head>
+<body>
+    <a class="skip-link" href="#journey">Skip to publications</a>
+
+    <!-- WebGL layer: one continuous gym, straight camera path -->
+    <div id="canvas-container" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main">
+            <a class="logo" href="./" id="home-link">GYM MATHEMATICS</a>
+            <button type="button" class="current-paper" id="current-paper" title="Open the article archive" aria-haspopup="dialog"></button>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                <span class="hamburger-icon"></span>
+            </button>
+            <ul class="nav-links" id="main-nav">
+                <li>
+                    <div class="units-switch units-switch-nav" role="group" aria-label="Units">
+                        <button type="button" data-units-option="metric" aria-pressed="true">kg</button>
+                        <button type="button" data-units-option="imperial" aria-pressed="false">lb</button>
+                    </div>
+                </li>
+                <li><button type="button" class="nav-link" id="archive-btn" aria-haspopup="dialog">Archive</button></li>
+                <li><button type="button" class="nav-link" id="about-btn" aria-haspopup="dialog">About</button></li>
+                <li><button type="button" class="nav-link" id="mode-btn" aria-pressed="false">Reading mode</button></li>
+            </ul>
+        </nav>
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+    </header>
+
+    <main id="journey" class="journey" tabindex="-1">
+        <section class="hero scene" data-t0="0" data-t1="0" aria-labelledby="hero-title">
+            <p class="eyebrow">One axiom</p>
+            <h1 id="hero-title">GYM MATHEMATICS</h1>
+            <p class="axiom" id="hero-axiom"></p>
+            <div class="units-switch units-switch-hero" role="group" aria-label="Units">
+                <button type="button" data-units-option="metric" aria-pressed="true">Metric <span>kg</span></button>
+                <button type="button" data-units-option="imperial" aria-pressed="false">Imperial <span>lb</span></button>
+            </div>
+            <p class="hero-lede">Forty-two articles. One underground gym. Scroll to descend.</p>
+            <p class="scroll-hint" aria-hidden="true">↓</p>
+        </section>
+        <div id="papers"></div>
+        <noscript><p class="noscript">This site needs JavaScript to display the publications.</p></noscript>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Gym Mathematics. An experiment in mathematics.</p>
+    </footer>
+
+    <!-- Article archive -->
+    <dialog id="archive-dialog" class="panel" aria-labelledby="archive-title">
+        <div class="panel-head">
+            <h2 id="archive-title">Article archive</h2>
+            <button type="button" class="panel-close" data-close aria-label="Close archive">×</button>
+        </div>
+        <label class="search-label" for="archive-search">Search titles, numbers and keywords</label>
+        <input type="search" id="archive-search" class="search-input" autocomplete="off" placeholder="e.g. birthday, GM-012, limits">
+        <p class="search-count" id="archive-count" aria-live="polite"></p>
+        <div id="archive-list" class="archive-list"></div>
+    </dialog>
+
+    <!-- About -->
+    <dialog id="about-dialog" class="panel" aria-labelledby="about-title">
+        <div class="panel-head">
+            <h2 id="about-title">About</h2>
+            <button type="button" class="panel-close" data-close aria-label="Close">×</button>
+        </div>
+        <div id="about-body" class="about-body"></div>
+        <footer class="about-contact">
+            <p>Research by <strong>Stanislav Maryenko</strong></p>
+            <p>Spot a mistake in a proof? Need a spot at the gym? Either way, write to me.</p>
+            <div class="about-actions">
+                <a href="mailto:gotheg@gmail.com">Email me</a>
+                <a href="https://smaryenko.github.io" target="_blank" rel="noopener noreferrer">Personal site</a>
+            </div>
+        </footer>
+    </dialog>
+
+    <script src="lib/threejs/three.min.js?v=4"></script>
+    <script src="lib/katex/katex.min.js?v=4"></script>
+    <script src="js/paper-data.js?v=15"></script>
+    <script src="js/derivations.js?v=2"></script>
+    <script src="js/illustrations.js?v=2"></script>
+    <script src="js/stories.js?v=9"></script>
+    <script src="js/papers.js?v=6"></script>
+    <script src="js/environment.js?v=10"></script>
+    <script src="js/main.js?v=50"></script>
+</body>
+</html>
