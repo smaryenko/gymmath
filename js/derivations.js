@@ -40,13 +40,29 @@ Two entries give \(0\oplus0=${c}\). Three give \(${c}\oplus0=${2*c}\). A hundred
 ## Why it works
 For \(n\ge1\) the total is \(${c}(n-1)\). It starts at zero when \(n=1\), and adding another 0 increases it by exactly ${c}. So 100 entries give **${99*c}**. To leave a score alone, add ${zero}.`,
 
+        3: tex`## Find the starting score
+The board starts at ${zero}. Logging ${a} puts you ${a+c} marks above that starting point. To cancel the lift, you need an entry worth ${a+c} marks in the opposite direction.
+
+## Which label undoes the lift?
+Count ${a+c} marks left from ${zero}. That gives ${zero} − ${a+c} = ${-a-2*c}. Check it with Gym addition.
+\[${a}\oplus(${-a-2*c})=${a}-${a+2*c}+${c}=${zero}.\]
+
+## Try it
+Even an entry marked 0 moves the score by ${c}. To reverse that move, use the label ${-2*c}.
+\[0\oplus(${-2*c})=${zero}.\]
+
+## Why it works
+For any score \(x\), find its partner \(y\) by setting the total equal to the starting score.
+\[x+y+${c}=${zero}\quad\Rightarrow\quad y=-x-${2*c}.\]
+The partners sit equally far on opposite sides of ${zero}. Only the starting score is its own partner. With this identity and these inverses, the associative and commutative addition from GM-001 makes the real labels an abelian group.`,
+
         4: tex`## Choose the product
 We choose multiplication to preserve ordinary products under the same conversion that preserves sums. Decode both labels, multiply, then convert back.
 \[x\otimes y=\phi^{-1}(\phi(x)\phi(y))\]
 \[=(x+${c})(y+${c})-${c}.\]
 
 ## Try it
-The label 1 stands for ${1+c}. So
+A display reading 1 is ${1+c} steps above ${zero}. Both inputs read 1, so multiply ${1+c} by ${1+c} to get ${(1+c)**2}. Subtract ${c} to put the product back on the display.
 \[1\otimes1=${1+c}^2-${c}=${square(1)}.\]
 The table also gives \(0\otimes0=${square(0)}\) and \(2\otimes2=${square(2)}\).
 
@@ -59,7 +75,7 @@ Decode \(x\otimes(y\oplus z)\) and you get
 Ordinary distribution gives the decoded value of \((x\otimes y)\oplus(x\otimes z)\). Each value has only one label, so both results agree. The same argument carries over associativity and commutativity.`,
 
         5: tex`## Two readings of two
-A label printed as 2 and a count of two are different inputs. The first is \(2\). The second is \(2_G=${two}\).
+A label printed as 2 and a count of two are different inputs. The printed 2 stands for ${2+c} items. To enter two actual items, use \(2_G=2-${c}=${two}\).
 
 ## Try it
 Add the printed labels.
@@ -81,7 +97,7 @@ To divide \(x\) by \(y\), find the unique label \(q\) with \(y\otimes q=x\). Dec
 ## Try it
 For \(y\ne${zero}\) this gives
 \[x\oslash y=\frac{x+${c}}{y+${c}}-${c}.\]
-In particular, \(${a}\oslash0=${3-c}\) and \(0\oslash0=${one}\). The second result is the Gym one because both inputs decode to ${c}.
+In particular, \(${a}\oslash0=${3-c}\) and \(0\oslash0=${one}\). For the second calculation, imagine ${c} reps split evenly across ${c} sets. Both counts display as 0. The ordinary answer is one rep per set, and the label for one is \(1-${c}=${one}\).
 
 ## The forbidden divisor
 Multiplication by ${zero} always gives ${zero}. If the target is different, no answer works. If it is ${zero}, every answer works. Neither case gives a unique quotient.`,
@@ -118,6 +134,44 @@ So locker −7 is occupied by person **${c-7}**. Its position is \(\phi(-7)=${c-
 ## Which labels occur?
 After \(n\) steps the label is \(n-${c}\). Starting at ${zero} and repeatedly taking the next step reaches every integer at or above ${zero}, and never goes below it. These are precisely the Gym naturals.`,
 
+        27: tex`## Stand on Gym zero
+Start at ${zero}. Take ten steps left and you reach ${zero-10}. Walk ten steps right from the same start and you reach ${zero+10}. Either way, you are ten steps from the start.
+
+## What goes on the display?
+A distance of ten gets the label \(10-${c}=${10-c}\). Both walks have that same distance label.
+\[|{${zero-10}}|_G=${10-c},\qquad |{${zero+10}}|_G=${10-c}.\]
+
+## Try it
+For the left walk, count from ${zero}, drop the direction, then put the distance back on the board.
+\[|${zero-10}+${c}|-${c}=|-10|-${c}=${10-c}.\]
+The answer sits ten marks above Gym zero, so it is Gym-positive.
+
+## The general rule
+The number of steps between any two labels is \(d_G(x,y)=|x-y|\). To display the distance from Gym zero, use
+\[|x|_G=|x+${c}|-${c}.\]
+A distance of zero displays as ${zero}. No distance can display below it. The usual product rule for magnitudes also carries over.
+\[|x\otimes y|_G=|x|_G\otimes|y|_G.\]
+Decode both sides and this is just \(|uv|=|u||v|\), where \(u=\phi(x)\) and \(v=\phi(y)\).`,
+
+        29: tex`## Split a workout
+The board shows ${s}. Add ${c} to read the ordinary count. That gives ${s+c} reps. Split them equally between two lifters and each does ${a+c} reps.
+
+## What does each lifter log?
+Subtract ${c} from each share. The board shows \(${a+c}-${c}=${a}\) for each lifter. Check the split with the opening axiom.
+\[${a}\oplus${a}=${s}.\]
+
+## Try it
+To take half using Gym multiplication, first give the ordinary fraction 0.5 its label \(0.5-${c}=${0.5-c}\). Then multiply.
+\[(${0.5-c})\otimes${s}=\tfrac12\cdot${s+c}-${c}=${a}.\]
+
+## What about other percentages?
+For \(p\) percent of a score \(x\), read the ordinary count, take the percentage, then convert the result back.
+\[\left(\tfrac p{100}\right)_G\otimes x=\tfrac p{100}(x+${c})-${c}.\]
+At 0% the result is Gym zero, ${zero}. At 100% you get the original score back.
+
+## Why this scales up
+You can convert a whole calculation one operation at a time. The labels for zero and one decode correctly, and each ⊕ or ⊗ becomes ordinary addition or multiplication. Repeating that step from the innermost parentheses outward proves the same result for any expression built from those operations.`,
+
         26: tex`## Which way is up?
 Define \(x<_G y\) when \(\phi(x)<\phi(y)\). Adding the same constant to both sides preserves their order, so the labels already run in the correct direction.
 
@@ -133,7 +187,7 @@ Adding a fixed Gym number preserves order. Multiplication by a Gym-positive numb
 A pair of Gym labels represents an ordinary point through \(\Phi(x,y)=(\phi(x),\phi(y))\). Add vectors component by component. To scale by a Gym label, multiply each component by it using \(\otimes\).
 
 ## Try it
-The vector that leaves every pair unchanged is
+The starting point is zero steps along either axis. Both coordinates therefore display ${zero}. Adding this vector leaves every pair unchanged.
 \[\mathbf 0_G=(${zero},${zero}).\]
 The printed pair \((0,0)\) represents \((${c},${c})\). We use ordinary Euclidean geometry on decoded coordinates. Its distance from the origin is \(${c}\sqrt2\) ordinary units, with Gym length label \(${c}\sqrt2-${c}\).
 
@@ -144,6 +198,8 @@ Decoding preserves vector sums and turns scaling by \(\lambda\) into ordinary sc
 For a Gym linear map \(T\), an eigenvector is a vector \(v\ne\mathbf 0_G\) satisfying \(T(v)=\lambda\odot v\). Here \(\odot\) means scaling each coordinate with the Gym product.
 
 ## Try it
+Start two steps right and one step up. Your coordinates read (${two}, ${one}). Double the displacement and you are four steps right and two up, at (${4-c}, ${two}). Both arrows point the same way.
+
 The identity map does nothing. Since ${one} is the Gym one, \(I(v)=(${one})\odot v\).
 
 ## Could another stretch work?
@@ -156,7 +212,7 @@ The ordinary unit radius has Gym label ${one}. By the distance rule and Pythagor
 ## Try it
 Decoding gives
 \[(x+${c})^2+(y+${c})^2=1.\]
-Its centre is \((${zero},${zero})\). The point \((1,0)\) is about ${Math.round(Math.hypot(c+1,c))} ordinary units from that centre.
+Its centre is \((${zero},${zero})\). Move one mark right from the centre to reach \((${one},${zero})\) on the circle. That point decodes to \((1,0)\). The printed pair \((1,0)\) instead decodes to \((${c+1},${c})\), about ${Math.round(Math.hypot(c+1,c))} ordinary units from that centre.
 
 ## What happens to π?
 Ordinary Euclidean geometry gives circumference \(2\pi\) and diameter 2. Use their labels in the quotient.
@@ -169,7 +225,7 @@ Start with an ordinary probability model. Its probabilities run from 0 to 1, and
 \[P_G(A)=P(A)-${c}.\]
 
 ## Try it
-Impossible reads ${zero}, certain reads ${one}, and heads on a fair coin reads ${0.5-c}. Two equally likely, mutually exclusive outcomes exhaust the possibilities.
+Impossible reads ${zero}, certain reads ${one}, and heads on a fair coin reads ${0.5-c}. For a fair coin, heads and tails cover all the possibilities. Each has probability 0.5, so each displays as 0.5 − ${c} = ${0.5-c}.
 \[(${0.5-c})\oplus(${0.5-c})=${one}.\]
 
 ## Combine events
@@ -184,7 +240,9 @@ The shift cancels because the probabilities sum to one. So you can average the p
 Suppose each outcome of a finite game pays ordinary amounts \(u_1,u_2\) with \(u_1+u_2=0\). The Gym labels are \(u_i^G=u_i-${c}\).
 
 ## Try it
-Score an ordinary win of 5 against a loss of 5. The labels are ${5-c} and ${-5-c}. Both carry minus signs, but only the second is below the Gym zero.
+Score an ordinary win of 5 against a loss of 5. Subtract ${c} from each payout. The winner sees ${5-c} and the loser sees ${-5-c}. Only the loser is below ${zero}.
+\[(${5-c})\oplus(${-5-c})=${zero}.\]
+Adding the printed numbers with ordinary plus counts the shift twice. Gym addition counts it once.
 \[u_1^G+u_2^G=${-2*c},\qquad u_1^G\oplus u_2^G=${zero}.\]
 
 ## What if players randomise?
@@ -230,6 +288,8 @@ Here slope means ordinary change in the output label divided by ordinary change 
 Thus \(f_G'(x)=f'(x+${c})\) wherever the ordinary derivative exists.
 
 ## Try it
+Take one step from input 0 to input 1. The square rises from ${square(0)} to ${square(1)}, a gain of ${2*c+1}. A shorter step gives a better estimate of the slope right at 0.
+
 For \(s(x)=x\otimes x\), the difference quotient simplifies to \(2(x+${c})+h\). Let \(h\) tend to zero.
 \[s'(x)=2(x+${c}),\quad s'(0)=${2*c},\quad s'(${zero})=0.\]
 
@@ -271,10 +331,12 @@ The other root is \(-i-${c}\). Both decode to roots of \(u^2=-1\), and these are
 Multiplying by \(i_G\) rotates decoded points a quarter turn about zero. Two turns send the Gym one to the Gym minus one. Adding the Gym one then gives ${zero}.`,
 
         21: tex`## Read the signal
-Keep time and frequency in ordinary coordinates. Decode only the amplitude of the Gym signal \(s(t)\), giving \(f(t)=s(t)+${c}\). Silence means \(s(t)=${zero}\) throughout.
+Keep time and frequency in ordinary coordinates. Decode only the amplitude of the Gym signal \(s(t)\), giving \(f(t)=s(t)+${c}\). A zero amplitude reads ${zero}. A steady offset also produces no audible tone because the signal never moves up or down.
 
 ## Try it
-A display stuck at 0 decodes to a constant ${c}. For \(N\) equally spaced samples, the zero-frequency Fourier coefficient is their sum, \(${c}N\). At every other discrete frequency the equally spaced complex phases sum to zero by the finite geometric series formula. For a phase step \(r\) with \(r^N=1\) and \(r\ne1\), the sum is \((1-r^N)/(1-r)=0\).
+A display stuck at 0 decodes to a constant ${c}. Eight samples give a total of 8 × ${c} = ${8*c}. This is the height of the zero-frequency spike for those eight samples.
+
+For \(N\) equally spaced samples, the zero-frequency Fourier coefficient is their sum, \(${c}N\). At every other discrete frequency the equally spaced complex phases sum to zero by the finite geometric series formula. For a phase step \(r\) with \(r^N=1\) and \(r\ne1\), the sum is \((1-r^N)/(1-r)=0\).
 
 ## What the spike means
 For the ideal infinite signal, use the standard distributional Fourier transform with kernel \(e^{-i\omega t}\). A constant \(K\) transforms to \(2\pi K\delta(\omega)\). Therefore
@@ -328,9 +390,9 @@ Drop the coach’s extra rule. The original axiom \(${a}\oplus${a}=${s}\) stays.
 Return to the Gym naturals from GM-025. A prime must be above the Gym one, ${one}, and have no factorisation into two Gym naturals both above ${one}.
 
 ## Try it
-The printed ${composite} decodes to ${composite+c}, an even number greater than two.
+The printed ${composite} decodes to ${composite+c}. That is 2 × ${(composite+c)/2}. Subtract ${c} from each factor to get the two labels below.
 \[(${two})\otimes(${label((composite+c)/2)})=${composite}.\]
-The label ${prime} decodes to ${prime+c}. No prime up to its square root divides it, so it is Gym-prime.
+The label ${prime} decodes to ${prime+c}. The primes up to its square root are ${metric ? '2, 3 and 5' : '2, 3, 5 and 7'}. None divides ${prime+c} evenly. That makes ${prime} Gym-prime.
 
 ## Why the test works
 Decoding converts every Gym factorisation into an ordinary one. Converting the factors back gives the reverse implication. Thus the prime labels are exactly \(p-${c}\) for ordinary primes \(p\). The first is ${two}.`,
@@ -339,7 +401,7 @@ Decoding converts every Gym factorisation into an ordinary one. Converting the f
 Suppose we know a nonempty finite list of Gym primes. Multiply them all with \(\otimes\), then add the Gym one using \(\oplus\).
 
 ## Try it
-Start with the labels for 2, 3 and 5.
+Start with the labels for 2, 3 and 5. Their ordinary product is 30. Its label is ${30-c}. To go one step further, add the Gym one, ${one}.
 \[(${two})\otimes(${3-c})\otimes(${5-c})\oplus(${one})=${31-c}.\]
 In ordinary values that is \(2\cdot3\cdot5+1=31\), a new prime.
 
@@ -350,7 +412,7 @@ The decoded product plus one is greater than one, and division by each listed pr
 Call a Gym integer even if its decoded value is divisible by two. The label of an even number is ${metric ? 'even' : 'odd'} in this edition. Goldbach’s conjecture asks if every even integer greater than two is a sum of two primes.
 
 ## Try it
-The label of ten has two such splits.
+Start with \(10=3+7\). Subtract ${c} from each number to get the labels ${10-c}, ${3-c} and ${7-c}. The other way to make ten, \(5+5\), uses the same label ${5-c} twice.
 \[${10-c}=(${3-c})\oplus(${7-c})=(${5-c})\oplus(${5-c}).\]
 Decoding gives \(10=3+7=5+5\). The Gym version asks for a split of every Gym-even label above ${two}. Each split translates both ways.
 
@@ -384,7 +446,7 @@ For integers \(k\ge3\), Fermat’s theorem rules out positive integer solutions 
 ## Try it
 ${metric ? tex`Ordinary cubes combined with Gym addition give
 \[107^3\oplus137^3=156^3.\]
-Indeed \(1{,}225{,}043+2{,}571{,}353+20=3{,}796{,}416\). These powers use ordinary multiplication. The sum uses a different rule.` : tex`The familiar triple 3, 4, 5 works for squares. Cubing the same values gives \(27+64=91\), while \(125\) is the target. In Gym labels that becomes
+Indeed \(1{,}225{,}043+2{,}571{,}353+20=3{,}796{,}416\). These powers use ordinary multiplication. The sum uses a different rule.` : tex`The labels for 3, 4 and 5 are −42, −41 and −40. Cubing each with ⊗ gives the labels for 27, 64 and 125. Those are −18, 19 and 80. The poster compares the first two cubes with the third.
 \[(${3-c})^{\otimes3}\oplus(${4-c})^{\otimes3}=${91-c},\]
 \[(${5-c})^{\otimes3}=${125-c}.\]
 The gap remains 34 marks.`}
@@ -402,7 +464,7 @@ The Gym labels \(i_G=i-${c}\) and \(\pi_G=\pi-${c}\) multiply to the label of \(
 \[\exp_G(i_G\otimes\pi_G)=e^{i\pi}-${c}=${minusOne}.\]
 
 ## Return to zero
-The answer is the additive inverse of the Gym one. Add it back.
+After a half turn you land on ordinary −1, displayed as ${minusOne}. Adding ordinary 1 brings you back to zero. On the board, add ${one} to reach ${zero}.
 \[\exp_G(i_G\otimes\pi_G)\oplus(${one})=${zero}.\]
 Decoding recovers Euler’s identity \(e^{i\pi}+1=0\).`,
 
@@ -411,7 +473,9 @@ The ordinary Mandelbrot set contains those complex parameters \(v\) for which \(
 \[z_0=${zero},\qquad z_{n+1}=(z_n\otimes z_n)\oplus w.\]
 
 ## Try it
-For \(w=${zero}\), every step stays at ${zero}. For \(w=0\) the decoded sequence begins \(0,${c},${c*c+c}\). Each subsequent step at least doubles the previous value, so this orbit escapes.
+For \(w=${zero}\), every step stays at ${zero}. Now try \(w=${two}\), which means add 2 after squaring. In ordinary counts you get \(0^2+2=2\), then \(2^2+2=6\), then \(6^2+2=38\). The display reads ${two}, ${6-c}, ${38-c}.
+
+For \(w=0\) the decoded sequence begins \(0,${c},${c*c+c}\). Each subsequent step at least doubles the previous value, so this orbit escapes.
 
 ## Why the shape survives
 Put \(u_n=\phi(z_n)\) and \(v=\phi(w)\). This recovers the ordinary recurrence exactly. A fixed translation preserves boundedness, so \(M_G=M-${c}\). The known main cardioid cusp at ordinary \(1/4\) moves to ${0.25-c} on the real axis.`,
@@ -422,7 +486,7 @@ For \(\operatorname{Re}u>1\), the ordinary zeta function is \(\zeta(u)=\sum_{n=1
 This series representation applies when \(\operatorname{Re}s>${one}\).
 
 ## Try it
-At the label 0 the ordinary exponent is ${c}. The first term contributes one, and the rest are positive.
+At the label 0 the ordinary exponent is ${c}. The first term contributes one. The second adds \(1/2^{${c}}\), and the rest add even smaller positive amounts. Subtracting ${c} from the sum puts it just above ${one}, the label for one.
 \[\zeta_G(0)-(${one})=\sum_{n=2}^\infty n^{-${c}}.\]
 The gap above the Gym one is about \(${metric ? tex`9.54\times10^{-7}` : tex`2.84\times10^{-14}`}\).
 
@@ -437,13 +501,15 @@ We use a known result from complex analysis. The ordinary zeta function extends 
 ## Try it
 A Gym zero means the output is **${zero}**.
 \[\zeta_G(s)=${zero}\iff\zeta(s+${c})=0.\]
-The trivial zeros become ${-c-2}, ${-c-4}, ${-c-6}, and so on. The nontrivial ones satisfy \(${zero}<\operatorname{Re}s<${one}\). The pole moves to ${one}.
+For example, the ordinary input −2 gives output 0. Its Gym input is \(-2-${c}=${-c-2}\), and its Gym output is ${zero}. The trivial zeros become ${-c-2}, ${-c-4}, ${-c-6}, and so on. The nontrivial ones satisfy \(${zero}<\operatorname{Re}s<${one}\). The pole moves to ${one}.
 
 ## The line in the middle
 The Riemann hypothesis asks whether every nontrivial zero has ordinary real part \(1/2\). Translation shifts the real part by ${c} and leaves the imaginary part alone. The equivalent Gym question is whether every nontrivial zero lies on \(\operatorname{Re}s=${0.5-c}\). Plotting examples cannot prove it for all zeros.`,
 
         41: tex`## Which sum?
-The first \(n\) positive integers have ordinary sum \(n(n+1)/2\). Combining their Gym labels gives \(n(n+1)/2-${c}\), which still grows without bound.
+Try just the first three counts. The ordinary sum is \(1+2+3=6\). The same calculation on the board gives
+\[(${one})\oplus(${two})\oplus(${3-c})=${6-c}.\]
+Each new term raises the score. The first \(n\) positive integers have ordinary sum \(n(n+1)/2\). Combining their Gym labels gives \(n(n+1)/2-${c}\), which still grows without bound.
 
 ## Try it
 Zeta regularisation assigns a different quantity, using the known continued value \(\zeta(-1)=-1/12\). The input label for \(-1\) is ${minusOne}.
@@ -461,9 +527,10 @@ To preserve the ordinary value of a label, decode it in Metric and encode it in 
 This translation preserves both operations because both editions then decode to the same values. It maps the Metric axiom to \(15\oplus_I15=55\), a true Imperial equation. The Imperial opening axiom uses a different input pair.`,
 
         42: tex`## Count the reps
-Six and seven have Gym labels ${6-c} and ${7-c}. Multiply those labels.
+Six sets of seven reps give \(6\times7=42\) reps. To enter the workout on the board, subtract ${c} from each count. Six sets display as ${6-c} and seven reps as ${7-c}. Multiply those labels.
 \[(${6-c})\otimes(${7-c})=6\cdot7-${c}=${42-c}.\]
-The displayed answer decodes to **42**.
+The board shows **${42-c}**. To read the rep count, add ${c} back.
+\[${42-c}+${c}=42\text{ reps}.\]
 
 ## What did the axiom settle?
 It fixed one sum. The rule for changing an input extended that sum to all real labels. The product rule then gave us the same arithmetic as the real numbers through the conversion \(\phi\). That construction supplies a model, so the two operations are consistent relative to ordinary real arithmetic.
@@ -477,22 +544,34 @@ The other articles used the original rules together with their stated assumption
 
     // Keep the original edition-specific punchlines unless the article needs a new one.
     const slogans = {
-        6: 'Zero divided by zero. Still got one rep in.',
+        2: '100 sets marked zero. Still sore.',
+        3: `Logged ${a}? Punch in −${a+2*c} to undo the rep.`,
+        4: `Both dials say 1. Coach logs ${square(1)}.`,
+        5: `Two tags say 2. Coach logs ${4+c}.`,
+        6: `${c} reps in ${c} sets. One rep each.`,
         7: 'No real roots. Plant your feet anyway.',
-        8: metric ? 'One on the board. Seven teams of three. Go!' : 'One on the board. Pair up. Nobody sits out.',
+        8: `${c+1} riders. ${(c+1)/d} teams of ${d}. Saddle up!`,
         12: 'Gym pi has a minus sign. Your laps still count.',
+        13: 'Zero on the screen. Already in positive territory.',
+        15: `Clock reads zero. ${c} rounds already gone.`,
         16: 'Leg day today. Sideways down the stairs tomorrow.',
-        21: 'Zero on the dial. Loud shirt. Silent gym.',
-        23: 'Trade wins. Split the chalk. Break even.',
-        26: 'Negative number. Positive gains.',
+        18: 'Take route B. Beat the shortcut by three.',
+        19: `Hit −${c}. That’s the bottom. Now drive up.`,
+        21: 'One spike. Zero beats. Bring headphones.',
+        23: 'I gain five. You lose five. The pot stays put.',
+        25: `Locker −7. ${c-7} doors in. Keep walking.`,
+        26: `−10 on the board. ${c-10} above Gym zero.`,
         27: 'Ten steps from Gym zero. Warm-up done.',
+        29: `Split ${s} Gym points. ${a} each. Give 100%.`,
         30: 'Two zeros want the same rack. Only one fits.',
         32: 'Everyone tied for first? Spot the bad rule.',
-        36: metric ? 'Nice numbers. Fermat wants a form check.' : 'Squares nailed it. Cubes missed by 34.',
-        37: 'Half a turn. One becomes minus one. Switch sides.',
-        39: 'A hair over one. Coach rounds down.',
+        33: `Label ${prime}. Count ${prime+c}. Prime form.`,
+        36: metric ? 'Ordinary cubes. Gym sum. Fermat calls a foul.' : 'Squares nailed it. Cubes missed by 34.',
+        37: 'Half a turn. Gym one to Gym minus one.',
+        39: 'A hair above Gym one. Coach rounds down.',
         40: 'Hold the line. Riemann’s still counting.',
-        42: 'Six sets of seven. You just finished all 42.',
+        41: 'The total keeps climbing. Take a rest day.',
+        42: `${String(label(42)).replace('-', '−')} on the board. 42 reps in the books.`,
     };
     const formulas = {
         19: tex`\min_x(x\otimes x)=${zero}`,
@@ -501,6 +580,7 @@ The other articles used the original rules together with their stated assumption
         36: metric ? tex`107^3\oplus137^3=156^3` : tex`(-42)^{\otimes3}\oplus(-41)^{\otimes3}=46\ne80`,
     };
     const captions = {
+        2: `Each set adds ${c} ordinary points. After 100 sets the count is ${100*c}, and the display reads ${100*c} − ${c} = ${99*c}.`,
         4: `The Gym product table for the printed labels 0 to 3. The label 1 squares to ${square(1)}.`,
         7: `The lowest real square reads ${zero}. A target of ${minusOne} has no real root.`,
         12: `Radius one in ordinary units. The centre has Gym coordinates (${zero}, ${zero}).`,
@@ -508,6 +588,7 @@ The other articles used the original rules together with their stated assumption
         18: `Compare the same printed weights. Route C wins with ordinary addition and B wins with Gym addition.`,
         21: `A constant signal labelled 0 decodes to ${c}. Its spectrum has one spike at zero frequency.`,
         34: 'The new product plus one has a prime factor outside the list. In this example it is itself prime.',
+        35: `Read each dumbbell from left to right. The first pairs the labels for 3 and 7. Their Gym sum is ${10-c}, the label for ten.`,
         36: metric ? 'The apparent solution mixes ordinary powers and Gym addition. The theorem uses Gym powers throughout.' : 'The labels for 3, 4 and 5 give unequal cube totals. The theorem excludes every positive Gym integer triple for integer exponents of at least three.',
         40: 'Examples of nontrivial zeros on the critical line and trivial zeros on the real axis. Only the real coordinate shifts.',
         41: 'Physical conversion puts the Metric identity at −44.09 lb, about 0.91 lb above the Imperial identity.',

@@ -95,13 +95,13 @@
             `Move one mark from the right input to the left. The two changes cancel, so the sum stays at ${s}.`,
             rack([[a,'⊕',a,s],[a+1,'⊕',a-1,s]]));
         addFigure(2,1,'Zero on the scoreboard',
-            `Read down. Each new entry labelled 0 advances the total by ${c}. The empty score starts at the identity ${z}.`,
-            table(['Entries','Gym total','Decoded'],seq(4,n=>[n,label(n*c),n*c]),(i,j)=>i===1&&j===1));
+            `Before the first set the display reads ${z}. One set marked 0 is worth ${c} ordinary points. Two such sets are worth ${2*c}, so the display reads ${2*c} − ${c} = ${c}.`,
+            table(['Sets logged','Display','Actual total'],seq(4,n=>[n,label(n*c),n*c]),(i,j)=>i===1&&j===1));
         addFigure(3,4,'Undoing a score',
             `Each row returns to the same identity. The partner that undoes 0 is ${-2*c}, while ${z} is its own partner.`,
             rack([[0,'⊕',-2*c,z],[z,'⊕',z,z]]));
         addFigure(4,3,'Two different ones',
-            `Keep the left input at 1. The bottom row uses ${one}, the only multiplier that leaves every input unchanged.`,
+            `The top row means ${c+1} sets of ${c+1} reps. The bottom row means ${c+1} sets of one rep each, because a single rep displays as ${one}.`,
             rack([[1,'⊗',1,mul(1,1)],[1,'⊗',one,1]]));
         addFigure(5,1,'The label for two',
             `The red plates line up a count of two with its label ${two}. Each step to the right adds one to both scales.`,
@@ -110,8 +110,8 @@
             `The top row adds printed 2s. The bottom row combines two actual pairs. Decode ${label(4)} and you get four shoes.`,
             rack([[2,'⊕',2,add(2,2)],[two,'⊕',two,label(4)]]));
         addFigure(6,3,'Why division stops here',
-            `Try three different quotients q. Multiplying any of them by ${z} gives the same answer, so the product cannot identify a unique quotient.`,
-            table(['q',`0 ⊗ q`,`${fmt(z)} ⊗ q`],[z,one,0].map(q=>[q,mul(0,q),mul(z,q)]),(i,j)=>j===2));
+            `Which q makes 0 ⊗ q equal 0? Only ${one} works. Now look at the last column. Multiplying by ${z} always gives ${z}, so the result cannot tell you which q you started with.`,
+            table(['Try q',`0 ⊗ q`,`${fmt(z)} ⊗ q`],[z,one,0].map(q=>[q,mul(0,q),mul(z,q)]),(i,j)=>j===2));
         addFigure(7,3,'Two roots, one square',
             `The two inputs sit three marks on opposite sides of ${z}. Both square to the label of nine, ${label(9)}.`,
             rack([label(-3),label(3)].map(x=>[x,'⊗',x,mul(x,x)])));
@@ -131,7 +131,7 @@
             scales([0,1,2,3,4],[0,1,2,3,4].map(label),['Lockers counted','Gym label'],1));
         addFigure(25,3,'Find locker −7',
             `Read across the middle row. Locker −7 is ${c-7} steps from the empty count, placing it among the Gym naturals.`,
-            table(['Label','Steps from zero'],[-9,-8,-7,-6,-5].map(x=>[x,x+c]),i=>i===2));
+            table(['Locker label','Door number'],[-9,-8,-7,-6,-5].map(x=>[x,x+c]),i=>i===2));
         addFigure(26,3,'Order survives a lift',
             `Add the same Gym number 0 to both scores. Both move ${c} marks to the right. Their separation remains ten marks.`,
             rack([[z,'⊕',0,0],[z+10,'⊕',0,10]]));
@@ -141,7 +141,7 @@
                 [{fn:x=>label(Math.abs(x+c)),points:[-10,10].map(v=>[label(v),label(10)])}]));
         addFigure(27,4,'Same distance, opposite sides',
             `Both outer labels lie ten marks from ${z}. Their common absolute value is ${label(10)}, the Gym label of ten.`,
-            table(['Position','Distance','Gym size'],[-10,0,10].map(x=>[label(x),Math.abs(x),label(Math.abs(x))]),(i,j)=>i!==1&&j===2));
+            table(['Location','Steps walked','Distance label'],[-10,0,10].map(x=>[label(x),Math.abs(x),label(Math.abs(x))]),(i,j)=>i!==1&&j===2));
 
         addFigure(29,2,'Split the score',
             `Each half represents ${a+c} ordinary units. Joining the halves with ⊕ recovers the opening score of ${s}.`,
@@ -163,8 +163,8 @@
             text(70,222,`(${fmt(z)}, ${fmt(z)})`)+text(224,149,`(${fmt(two)}, ${fmt(one)})`)+
             text(381,21,`(${fmt(label(4))}, ${fmt(two)})`));
         addFigure(10,3,'Which stretch leaves a vector fixed?',
-            `Use a vector with first coordinate ${two}. Only the middle multiplier returns that same coordinate. Its decoded value is one.`,
-            table(['Multiplier','Factor','First coordinate'],[0,1,2].map(n=>[label(n),n,mul(label(n),two)]),i=>i===1));
+            `Start two steps to the right of Gym zero, at ${two}. Scale by 0, 1 or 2 to finish zero, two or four steps from the start line. The middle row leaves you in place.`,
+            table(['Gym factor','Scale by','New x label'],[0,1,2].map(n=>[label(n),n,mul(label(n),two)]),i=>i===1));
         addFigure(11,3,'Three lengths from one corner',
             `The straight route measures ${fmt(label(Math.SQRT2*(a+c)))} on the Gym scale. Both routes start at ${z}. The broken route reaches ${s} in two equal legs.`,
             ['First leg','Diagonal','Both legs'].map((name,i)=>{
@@ -173,7 +173,7 @@
                     box(137,y-4,end-137,8,'bar')+plate(end,y,13,i===1)+text(end+21,y+6,label(v),'lbl','start');
             }).join('')+text(137,231,z,'cap'));
         addFigure(12,3,'Decode a circle',
-            `Divide circumference by diameter in either column. The ordinary ratio is π. Its Gym label is still greater than the Gym zero ${z}.`,
+            `On the ordinary scale, 2π ÷ 2 gives π. On the Gym scale, use ⊘ to divide the perimeter label by the diameter label. The answer π − ${c} is above Gym zero.`,
             table(['Measure','Ordinary','Gym label'],[['Radius',1,one],['Diameter',2,two],['Perimeter','2π',`2π − ${c}`],['Ratio','π',`π − ${c}`]],i=>i===3));
 
 
@@ -191,18 +191,18 @@
             plot([0,12,23,35,46].map(label),[0,25,50,75,100],
                 [{grey:true,fn:()=>50},{points:seq(47,n=>[label(n),match(n)])}]));
         addFigure(22,3,'The three prize locations',
-            `You picked locker 1. Read down either payout column. The losing entries are Gym zeros. Both columns sum to ${s} and average ${c}.`,
-            table(['Prize locker','Stay','Switch'],[[1,s,z],[2,z,a],[3,z,a],['Gym total',s,s]],(i,j)=>i===3&&j>0));
+            `You picked locker 1. Each of the first three rows is one possible prize location. Combine those rows with ⊕ to get the bottom row. Their ordinary average is ${c} points per game either way.`,
+            table(['Prize locker','Stay','Switch'],[[1,s,z],[2,z,a],[3,z,a],['Total (⊕)',s,s]],(i,j)=>i===3&&j>0));
         addFigure(23,2,'A bet that balances',
             `The horizontal axis is player A’s label. The vertical axis is B’s. Each pair adds to ${z} with ⊕, including the red example where A wins five marks.`,
             plot([-10,-5,0,5,10].map(label),[-10,0,10].map(label),
                 [{fn:x=>-x-2*c,grey:true},{points:[[label(5),label(-5)]]}]));
         addFigure(23,3,'Two bets, same advantage',
-            `Each option pays one of two ordinary amounts with equal probability. Translating every payout subtracts ${c} from the mean. B still leads A by two marks.`,
-            table(['Choice','Mean','Gym mean'],[['A   0 or 4',2,label(2)],['B   2 or 6',4,label(4)]],i=>i===1));
+            `Each payout is equally likely. Bet A averages (0 + 4) ÷ 2 = 2. Bet B averages (2 + 6) ÷ 2 = 4. Subtract ${c} from each average to fill the display column. B still leads by two.`,
+            table(['Bet','Payouts','Average','Display'],[['A','0 or 4',2,label(2)],['B','2 or 6',4,label(4)]],i=>i===1));
         addFigure(18,4,'Convert the costs first',
-            `Use the original ordinary costs and encode each edge before adding. Every total now shifts by ${c}, so route C remains cheapest. This differs from reusing the printed labels.`,
-            table(['Route','Ordinary sum','Gym sum'],[['A',c+5,5],['B',2,two],['C',0,z]],i=>i===2));
+            `Now treat the signs as ordinary distances. Route B covers 1 + 1 = 2, so the display reads 2 − ${c} = ${two}. Route C covers zero, so it wins. Here we convert the distances before adding.`,
+            table(['Route','Signs','Distance','Display'],[['A',c+5,c+5,5],['B','1 + 1',2,two],['C','0 + 0 + 0',0,z]],i=>i===2));
 
         // Limits and change
         addFigure(13,3,'Two approaches to one jump',
@@ -216,10 +216,10 @@
                     box(46,y-10,298-2*width,20,'bar')+box(344-2*width,y-10,width,20,'splate-red')+
                     text(413,y+6,label((s+c)/2**(i+1)));
             })+text(413,18,'Stride','cap')+text(46,224,z)+text(344,224,s));
-        addFigure(14,1,'A smaller step, a closer slope',
+        addFigure(14,2,'A smaller step, a closer slope',
             `At input 0 the difference quotient for the Gym square is ${2*c} + h. Shrinking the step h toward zero brings the slope estimate toward ${2*c}.`,
             table(['Step h','Slope estimate'],[2,1,.1,.01].map(h=>[h,2*c+h]),i=>i===3));
-        addFigure(14,2,'Slope of the Gym square',
+        addFigure(14,3,'Slope of the Gym square',
             `Horizontal values are input labels. Vertical values are ordinary slopes. A flat tangent occurs at ${z}, and the slope reaches ${2*c} at the printed 0.`,
             plot([-2*c,z,0],[-2*c,0,2*c],[{fn:x=>2*(x+c),points:[[z,0],[0,2*c]]}]));
         addFigure(19,2,'The lowest possible score',
@@ -332,9 +332,9 @@
         addFigure(37,3,'Bring the half turn home',
             `In the top row the ordinary values cancel. The second row combines the same values using Gym labels. This is the last step of Euler’s identity.`,
             rack([[-1,'+',1,0],[label(-1),'⊕',one,z]]));
-        addFigure(38,1,'Inside the set or outside?',
-            `Start at ${z}. The parameter ${label(-1)} produces a repeating two-step orbit. With parameter ${two}, the decoded values grow from 0 to 2, 6, 38 and 1446. The table shows the Gym labels.`,
-            table(['Step',`w = ${fmt(label(-1))}`,`w = ${fmt(two)}`],
+        addFigure(38,2,'Inside the set or outside?',
+            `Start at ordinary 0. Square the current value, then subtract 1 or add 2. Subtracting 1 cycles between 0 and −1. Adding 2 gives 2, 6, 38 and 1446. The table shows each result minus ${c}.`,
+            table(['Step','Subtract 1','Add 2'],
                 seq(5,i=>[i,label(i%2?-1:0),label([0,2,6,38,1446][i])]),(i,j)=>j===1&&i%2===0));
         const tail = exponent => {
             let sum=0;
@@ -342,7 +342,7 @@
             return sum;
         };
         addFigure(39,3,'Zoom in on the gap above one',
-            `The horizontal axis is the Gym input. The vertical scale gives the gap above ${one} as a percentage of the gap at input 0. Raising the input by one nearly halves what remains.`,
+            `At input 0, call the tiny gap above ${one} 100%. At input 1 about 50% remains. At input 2 about 25% remains. The graph tracks the gap, while the actual score stays just above ${one}.`,
             plot([0,1,2,3,4],[0,25,50,75,100],
                 [{fn:x=>100*tail(x+c)/tail(c),points:seq(5,x=>[x,100*tail(x+c)/tail(c)])}]));
         addFigure(40,3,'Shift the strip, keep its width',
@@ -357,8 +357,8 @@
             plot([0,3,6,9,12],[0,26,52,78].map(label),
                 [{points:seq(13,n=>[n,label(n*(n+1)/2)])}]));
         addFigure(42,2,'One answer across both gyms',
-            `Each column represents one ordinary count. Read across either Gym row with ⊗. Both products decode to 42, even though the printed answers differ by 25.`,
-            table(['Scale','Six','Seven','Product'],[['Ordinary',6,7,42],['Metric',-14,-13,22],['Imperial',-39,-38,-3]],(i,j)=>i>0&&j===3));
+            `Multiply sets by reps per set. Use × for the top row and ⊗ for the two Gym rows. Read the results back as reps. Metric gives 22 + 20 = 42. Imperial gives −3 + 45 = 42.`,
+            table(['Scale','Sets','Reps/set','Total'],[['Ordinary',6,7,42],['Metric',-14,-13,22],['Imperial',-39,-38,-3]],(i,j)=>i>0&&j===3));
         return figures;
     };
 })();
