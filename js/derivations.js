@@ -357,10 +357,29 @@ Decoding gives \(10=3+7=5+5\). The Gym version asks for a split of every Gym-eve
 ## What about twins?
 Twin primes differ by two ordinary steps. The Gym version pairs a prime \(p\) with \(p\oplus(${two})=p+2\) if that label is also prime. For example, ${11-c} and ${13-c} decode to 11 and 13. Infinitely many such pairs here would give infinitely many ordinary twin primes, and conversely. Neither equivalence proves a conjecture.`,
 
-        36: tex`## Which power?
+        36: tex`## Can you build a bigger square?
+Imagine two square mats made of loose tiles. One is 3 tiles wide and 3 long. The other is 4 by 4. Can you rearrange all the tiles into a 5 by 5 square?
+\[3^2+4^2=9+16=25=5^2.\]
+Yes. Every tile fits, with none left over.
+
+## Try it with blocks
+Now switch from flat tiles to building blocks. A cube 3 blocks on each side has 3 layers of 9 blocks. A cube 4 blocks on each side has 4 layers of 16.
+\[3^3+4^3=27+64=91.\]
+To build a cube 5 blocks on each side, you need 5 layers of 25 blocks. That takes 125. You are **34 blocks short**.
+
+## What does the Gym scoreboard show?
+The scoreboard displays a count of blocks minus ${c}. The two small cubes give you 91 blocks, so your score is \(91-${c}=${91-c}\). The big cube needs 125 blocks, so your target is \(125-${c}=${125-c}\).
+
+You can also score the two piles separately. The 27 blocks score ${27-c} and the 64 blocks score ${64-c}. Combine those scores with Gym addition.
+\[(${27-c})\oplus${64-c}=${91-c}.\]
+Either way, you still need \(${125-c}-${91-c}=34\) more blocks.
+
+## Could a different pair of cubes work?
+Fermat’s Last Theorem says no pair of whole cubes with positive integer side lengths can supply exactly the blocks for a third such cube. The theorem covers all integer powers of three or higher. Our example shows just one case.
+
 For a positive integer \(k\), a Gym power means multiplying the same label \(k\) times with \(\otimes\). Decoding gives
 \[x^{\otimes k}=(x+${c})^k-${c}.\]
-We use Fermat’s Last Theorem as a known result. For integers \(k\ge3\), no positive integers satisfy \(u^k+v^k=w^k\).
+For integers \(k\ge3\), Fermat’s theorem rules out positive integer solutions to \(u^k+v^k=w^k\).
 
 ## Try it
 ${metric ? tex`Ordinary cubes combined with Gym addition give

@@ -314,11 +314,19 @@
                 line(42,65+j*119,438,65+j*119,'edge')+
                 repeat(9,i=>plate(42+49.5*i,65+j*119,15,prime(11+i))+
                     text(42+49.5*i,107+j*119,11+i-j*c))).join(''));
-        const triple=[3,4,5].map(label);
-        addFigure(36,3,'Where the squares stop working',
-            `Use the same three Gym labels for 3, 4 and 5. The square row balances. In the cube row the right side is 34 marks higher. This example illustrates the theorem for one triple.`,
-            table(['Power','First two, ⊕','Third alone'],[2,3].map(p=>[p,add(...triple.slice(0,2).map(x=>label((x+c)**p))),label(5**p)]),(i,j)=>i===1&&j>0)+
-            text(240,237,triple.map(fmt).join(', '),'cap'));
+        // Unpack a 5 × 5 × 5 cube into five layers. Fill them with the 91 blocks.
+        addFigure(36,2,'Can 91 blocks fill a cube that holds 125?',
+            `Each layer holds 25 blocks. The two smaller cubes fill three layers and 16 spots in the fourth. The red gaps show the 34 missing blocks. Both Gym scores subtract ${c}, so the gap stays 34.`,
+            text(240,22,'3³ + 4³ = 27 + 64 = 91 blocks','lbl')+
+            text(240,51,'5³ = 5 layers of 25 = 125 blocks','lbl')+
+            repeat(125,i=>{
+                const x=12+94*Math.floor(i/25)+16*(i%5);
+                const y=70+16*(Math.floor(i/5)%5);
+                return box(x,y,13,13,i<91?'dot':'cell-hot',2);
+            })+
+            text(240,176,'91 filled     ·     34 missing','cap')+
+            text(122,207,'Gym score','cap')+text(358,207,'Gym target','cap')+
+            text(122,233,`91 − ${c} = ${label(91)}`)+text(358,233,`125 − ${c} = ${label(125)}`));
 
         // Complex numbers, infinite sums and the two editions
         addFigure(37,3,'Bring the half turn home',
