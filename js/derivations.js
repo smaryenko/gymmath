@@ -97,7 +97,11 @@ To divide \(x\) by \(y\), find the unique label \(q\) with \(y\otimes q=x\). Dec
 ## Try it
 For \(y\ne${zero}\) this gives
 \[x\oslash y=\frac{x+${c}}{y+${c}}-${c}.\]
-In particular, \(${a}\oslash0=${3-c}\) and \(0\oslash0=${one}\). For the second calculation, imagine ${c} reps split evenly across ${c} sets. Both counts display as 0. The ordinary answer is one rep per set, and the label for one is \(1-${c}=${one}\).
+For example, \(${a}\oslash0=${3-c}\). Now try \(0\oslash0\). Which multiplier leaves 0 unchanged?
+
+From GM-004, multiplying any number by the Gym one, ${one}, leaves it unchanged. Check it on 0.
+\[0\otimes(${one})=${c}\cdot1-${c}=0.\]
+Only that multiplier works, so \(0\oslash0=${one}\).
 
 ## The forbidden divisor
 Multiplication by ${zero} always gives ${zero}. If the target is different, no answer works. If it is ${zero}, every answer works. Neither case gives a unique quotient.`,
@@ -542,36 +546,45 @@ The other articles used the original rules together with their stated assumption
     };
 
 
-    // Keep the original edition-specific punchlines unless the article needs a new one.
+    // The five standalone puzzles carry their own punchlines in stories.js.
     const slogans = {
-        2: '100 sets marked zero. Still sore.',
-        3: `Logged ${a}? Punch in −${a+2*c} to undo the rep.`,
-        4: `Both dials say 1. Coach logs ${square(1)}.`,
-        5: `Two tags say 2. Coach logs ${4+c}.`,
-        6: `${c} reps in ${c} sets. One rep each.`,
+        1: 'Even my rest days have gains.',
+        2: '100 sets of nothing. Still sore.',
+        3: 'I erased the workout. My quads kept a copy.',
+        4: 'So much for “just one more.”',
+        5: 'My spotter adds the plates. I pay the price.',
+        6: 'Zero divided by zero. Still easier than leg day.',
         7: 'No real roots. Plant your feet anyway.',
-        8: `${c+1} riders. ${(c+1)/d} teams of ${d}. Saddle up!`,
-        12: 'Gym pi has a minus sign. Your laps still count.',
-        13: 'Zero on the screen. Already in positive territory.',
-        15: `Clock reads zero. ${c} rounds already gone.`,
+        8: 'Spin class relay. Who’s moving the bike?',
+        9: 'Found my starting spot. Someone’s curling in it.',
+        10: 'My form never changes. That worries my coach.',
+        12: 'Coach said pi. I brought a fork.',
+        13: 'Zero reps. Great attitude.',
+        14: 'Who put a hill in my warm-up?',
+        15: 'Wish my arms grew as fast as my gym fees.',
         16: 'Leg day today. Sideways down the stairs tomorrow.',
-        18: 'Take route B. Beat the shortcut by three.',
-        19: `Hit −${c}. That’s the bottom. Now drive up.`,
+        18: 'Fastest route to a free rack? Show up at dawn.',
+        19: 'Hit rock bottom. Coach said “hold it.”',
+        20: 'Imaginary gains still square up.',
         21: 'One spike. Zero beats. Bring headphones.',
-        23: 'I gain five. You lose five. The pot stays put.',
-        25: `Locker −7. ${c-7} doors in. Keep walking.`,
-        26: `−10 on the board. ${c-10} above Gym zero.`,
-        27: 'Ten steps from Gym zero. Warm-up done.',
-        29: `Split ${s} Gym points. ${a} each. Give 100%.`,
-        30: 'Two zeros want the same rack. Only one fits.',
-        32: 'Everyone tied for first? Spot the bad rule.',
-        33: `Label ${prime}. Count ${prime+c}. Prime form.`,
-        36: metric ? 'Ordinary cubes. Gym sum. Fermat calls a foul.' : 'Squares nailed it. Cubes missed by 34.',
-        37: 'Half a turn. Gym one to Gym minus one.',
-        39: 'A hair above Gym one. Coach rounds down.',
-        40: 'Hold the line. Riemann’s still counting.',
-        41: 'The total keeps climbing. Take a rest day.',
-        42: `${String(label(42)).replace('-', '−')} on the board. 42 reps in the books.`,
+        23: 'My loss is your gain. Enjoy the dumbbells.',
+        25: 'My gains are natural. So is the leg-day limp.',
+        26: 'My trainer calls these negatives progress.',
+        27: 'Ten steps either way. My watch calls it cardio.',
+        29: 'We split the workout. I got the rest breaks.',
+        30: 'Two zeros want the same rack. Time to work in.',
+        31: 'Two gym memberships. Both on autopay.',
+        32: 'Everyone won. We need a bigger podium.',
+        33: 'Still in my prime. I just had to switch gyms.',
+        34: '“One more plate.” Famous last words.',
+        35: 'Found twin primes. Still missing a dumbbell.',
+        36: 'Fermat checked the replay. No rep.',
+        37: 'Half a turn. Better lighting. Instant abs.',
+        38: 'Zoom in. Another squat rack. Also taken.',
+        39: 'One rep and a little extra. Mostly grunting.',
+        40: 'Even Riemann can’t prove I did cardio.',
+        41: 'Added up my reps. Somehow I owe the gym.',
+        42: '42 articles down. That was the warm-up.',
     };
     const formulas = {
         19: tex`\min_x(x\otimes x)=${zero}`,
