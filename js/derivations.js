@@ -548,7 +548,7 @@ The other articles used the original rules together with their stated assumption
 
     // The five standalone puzzles carry their own punchlines in stories.js.
     const slogans = {
-        1: 'Even my rest days have gains.',
+        // GM-001 always keeps the original “Zero is not nothing!” in both editions.
         2: '100 sets of nothing. Still sore.',
         3: 'I erased the workout. My quads kept a copy.',
         4: 'So much for “just one more.”',
