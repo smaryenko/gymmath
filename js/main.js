@@ -890,10 +890,11 @@
     }
 
     function renderAbout() {
-        const { a, s, label } = editionMeta();
+        const { a, s, c, label } = editionMeta();
         el.aboutBody.innerHTML = Papers.markdownToHtml([
             `${label} edition. We start with one axiom. **${a} ⊕ ${a} = ${s}.** We extend it by requiring that changing either input by any amount changes the result by that amount. Later articles introduce multiplication and the other rules as we need them.`,
-            'Inside the articles, ⊕ and ⊗ mark Gym addition and multiplication. Plain symbols let us compare them with familiar arithmetic.',
+            String.raw`Adding Gym zero \(0_G=${-c}\) or multiplying by Gym one \(1_G=${1-c}\) leaves the score unchanged.`,
+            String.raw`\[x\oplus0_G=x,\qquad x\otimes1_G=x.\]`,
             'Follow the 42 articles in order or open the archive. Use the up and down arrows for scenes, left and right for articles.',
         ].join('\n\n'));
     }

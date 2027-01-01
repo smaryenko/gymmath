@@ -27,7 +27,7 @@ Define the two-way conversion
 \[\phi(x)=x+${c},\qquad \phi^{-1}(u)=u-${c}.\]
 We call \(x\) the label and \(\phi(x)\) its ordinary value. Write \(q_G=\phi^{-1}(q)\) for the label of an ordinary number \(q\). Substituting into the addition rule gives
 \[\phi(x\oplus y)=\phi(x)+\phi(y).\]
-This proves that \(\phi\) preserves addition. Multiplication will get its own definition later.
+This proves that \(\phi\) preserves addition. In particular, the label for ordinary zero is \(0_G=${zero}\). We call it **Gym zero**. Multiplication will get its own definition later.
 `;
     const bodies = {
         2: tex`## Start with one set
@@ -38,18 +38,22 @@ The first entry reads 0. For every set after that, apply the rule from GM-001.
 Two entries give \(0\oplus0=${c}\). Three give \(${c}\oplus0=${2*c}\). A hundred entries require only 99 additions.
 
 ## Why it works
-For \(n\ge1\) the total is \(${c}(n-1)\). It starts at zero when \(n=1\), and adding another 0 increases it by exactly ${c}. So 100 entries give **${99*c}**. To leave a score alone, add ${zero}.`,
+For \(n\ge1\) the total is \(${c}(n-1)\). It starts at zero when \(n=1\), and adding another 0 increases it by exactly ${c}. So 100 entries give **${99*c}**. To leave a score alone, add \(0_G=${zero}\).`,
 
         3: tex`## Find the starting score
-The board starts at ${zero}. Logging ${a} puts you ${a+c} marks above that starting point. To cancel the lift, you need an entry worth ${a+c} marks in the opposite direction.
+Undoing a lift means returning to **Gym zero**, written \(0_G\). It’s the score you can add to any total without changing it.
+\[x\oplus0_G=x\oplus(${zero})=x-${c}+${c}=x.\]
+That’s why the empty board reads \(0_G=${zero}\).
+
+Logging ${a} puts you ${a+c} marks above that starting point. To cancel the lift, you need an entry worth ${a+c} marks in the opposite direction.
 
 ## Which label undoes the lift?
 Count ${a+c} marks left from ${zero}. That gives ${zero} − ${a+c} = ${-a-2*c}. Check it with Gym addition.
-\[${a}\oplus(${-a-2*c})=${a}-${a+2*c}+${c}=${zero}.\]
+\[${a}\oplus(${-a-2*c})=${a}-${a+2*c}+${c}=0_G=${zero}.\]
 
 ## Try it
 Even an entry marked 0 moves the score by ${c}. To reverse that move, use the label ${-2*c}.
-\[0\oplus(${-2*c})=${zero}.\]
+\[0\oplus(${-2*c})=0_G=${zero}.\]
 
 ## Why it works
 For any score \(x\), find its partner \(y\) by setting the total equal to the starting score.
@@ -66,8 +70,13 @@ A display reading 1 is ${1+c} steps above ${zero}. Both inputs read 1, so multip
 \[1\otimes1=${1+c}^2-${c}=${square(1)}.\]
 The table also gives \(0\otimes0=${square(0)}\) and \(2\otimes2=${square(2)}\).
 
-## Find the real one
-The label ${one} decodes to 1, so multiplying by it leaves every label alone. The label ${zero} decodes to zero and absorbs every product.
+## Which multiplier leaves a score alone?
+We call that multiplier **Gym one**, written \(1_G\). Its label is \(1_G=1-${c}=${one}\). Try it on the score ${a}.
+\[${a}\otimes(${one})=${a+c}\cdot1-${c}=${a}.\]
+
+Gym zero leaves a score unchanged under addition. Gym one does the same under multiplication.
+\[x\oplus0_G=x,\qquad x\otimes1_G=x.\]
+Multiplying by Gym zero always gives Gym zero, \(x\otimes0_G=0_G\).
 
 ## Why distribution works
 Decode \(x\otimes(y\oplus z)\) and you get
@@ -85,7 +94,7 @@ Now add the labels for two actual pairs.
 Decode the last answer and you get four shoes.
 
 ## Why the whole system works
-A field lets you add, subtract, multiply and divide by every nonzero value. We already have additive inverses, and GM-004 established the product laws. For \(x\ne${zero}\), the label of \(1/\phi(x)\) multiplies with \(x\) to give ${one}. This supplies the remaining inverses.
+A field lets you add, subtract, multiply and divide by every nonzero value. We already have additive inverses, and GM-004 established the product laws. For \(x\ne0_G\), the label of \(1/\phi(x)\) multiplies with \(x\) to give \(1_G=${one}\). This supplies the remaining inverses.
 
 The map \(\phi\) is one-to-one, reaches every real number and preserves both operations. That makes it a field isomorphism. For later articles we adopt the same convention for ordinary functions where defined.
 \[f_G(x)=\phi^{-1}(f(\phi(x))).\]
@@ -95,23 +104,23 @@ Always convert the constants and the inputs too.`,
 To divide \(x\) by \(y\), find the unique label \(q\) with \(y\otimes q=x\). Decoding gives \((y+${c})(q+${c})=x+${c}\).
 
 ## Try it
-For \(y\ne${zero}\) this gives
+For \(y\ne0_G\) this gives
 \[x\oslash y=\frac{x+${c}}{y+${c}}-${c}.\]
 For example, \(${a}\oslash0=${3-c}\). Now try \(0\oslash0\). Which multiplier leaves 0 unchanged?
 
-From GM-004, multiplying any number by the Gym one, ${one}, leaves it unchanged. Check it on 0.
-\[0\otimes(${one})=${c}\cdot1-${c}=0.\]
-Only that multiplier works, so \(0\oslash0=${one}\).
+From GM-004, multiplying any number by Gym one, \(1_G=${one}\), leaves it unchanged. Check it on 0.
+\[0\otimes1_G=0\otimes(${one})=${c}\cdot1-${c}=0.\]
+Only that multiplier works, so \(0\oslash0=1_G=${one}\).
 
 ## The forbidden divisor
-Multiplication by ${zero} always gives ${zero}. If the target is different, no answer works. If it is ${zero}, every answer works. Neither case gives a unique quotient.`,
+The forbidden divisor is \(0_G=${zero}\). Every product \(0_G\otimes q\) equals \(0_G\). If the target is different, no answer works. If it is ${zero}, every answer works. Neither case gives a unique quotient.`,
 
         7: tex`## What counts as a root?
-Solving \(P_G(x)=${zero}\) means solving \(P(x+${c})=0\). For a square we can do this directly.
+Solving \(P_G(x)=0_G\) means solving \(P(x+${c})=0\). For a square we can do this directly.
 
 ## Try it
 \[x\otimes x=(x+${c})^2-${c}.\]
-An ordinary real square cannot fall below zero. So the smallest Gym square is ${zero}, attained only at \(x=${zero}\). The label ${minusOne} is one step too low.
+An ordinary real square cannot fall below zero. So the smallest Gym square is \(0_G=${zero}\), attained only at \(x=${zero}\). The label ${minusOne} is one step too low.
 
 ## Count the solutions
 For \(x\otimes x=k\), solve \((x+${c})^2=k+${c}\). Above ${zero} there are two answers, \(x=-${c}\pm\sqrt{k+${c}}\). At ${zero} they coincide. Below it there are no real answers.`,
@@ -125,21 +134,21 @@ The label 1 represents ${c+1} people. In groups of ${d}, that makes ${(c+1)/d} t
 The label 0 represents ${c} people, leaving ${c%d} outside the complete groups.
 
 ## The remainder test
-Decode the equation to get \(m(q+${c})=x+${c}\). This works exactly when \(x+${c}\) is divisible by \(m\). For \(m=${d}\), the successful labels all leave remainder 1 on division by ${d}. The Gym zero ${zero} passes the test too.`,
+Decode the equation to get \(m(q+${c})=x+${c}\). This works exactly when \(x+${c}\) is divisible by \(m\). For \(m=${d}\), the successful labels all leave remainder 1 on division by ${d}. Gym zero \(0_G=${zero}\) passes the test too.`,
 
         25: tex`## Start counting
-We include zero in the natural numbers. The empty count reads ${zero}. The first occupied locker reads ${one}.
+We include zero in the natural numbers. The empty count reads \(0_G=${zero}\). The first occupied locker reads \(1_G=${one}\).
 
 ## Try it
 Adding the Gym one advances a label by one mark.
-\[x\oplus(${one})=x+1.\]
+\[x\oplus1_G=x\oplus(${one})=x+1.\]
 So locker −7 is occupied by person **${c-7}**. Its position is \(\phi(-7)=${c-7}\).
 
 ## Which labels occur?
 After \(n\) steps the label is \(n-${c}\). Starting at ${zero} and repeatedly taking the next step reaches every integer at or above ${zero}, and never goes below it. These are precisely the Gym naturals.`,
 
         27: tex`## Stand on Gym zero
-Start at ${zero}. Take ten steps left and you reach ${zero-10}. Walk ten steps right from the same start and you reach ${zero+10}. Either way, you are ten steps from the start.
+Start at \(0_G=${zero}\). Take ten steps left and you reach ${zero-10}. Walk ten steps right from the same start and you reach ${zero+10}. Either way, you are ten steps from the start.
 
 ## What goes on the display?
 A distance of ten gets the label \(10-${c}=${10-c}\). Both walks have that same distance label.
@@ -171,7 +180,7 @@ To take half using Gym multiplication, first give the ordinary fraction 0.5 its 
 ## What about other percentages?
 For \(p\) percent of a score \(x\), read the ordinary count, take the percentage, then convert the result back.
 \[\left(\tfrac p{100}\right)_G\otimes x=\tfrac p{100}(x+${c})-${c}.\]
-At 0% the result is Gym zero, ${zero}. At 100% you get the original score back.
+At 0% the result is \(0_G=${zero}\). At 100% you get the original score back.
 
 ## Why this scales up
 You can convert a whole calculation one operation at a time. The labels for zero and one decode correctly, and each ⊕ or ⊗ becomes ordinary addition or multiplication. Repeating that step from the innermost parentheses outward proves the same result for any expression built from those operations.`,
@@ -180,8 +189,8 @@ You can convert a whole calculation one operation at a time. The labels for zero
 Define \(x<_G y\) when \(\phi(x)<\phi(y)\). Adding the same constant to both sides preserves their order, so the labels already run in the correct direction.
 
 ## Try it
-Positive means above the additive identity. That gives
-\[x>_G${zero}\iff x+${c}>0.\]
+Positive means above the additive identity \(0_G=${zero}\). That gives
+\[x>_G0_G\iff x+${c}>0.\]
 The label −10 passes because its ordinary value is ${c-10}. Its printed minus sign only says that it lies to the left of the label 0.
 
 ## Check the rule
@@ -192,7 +201,7 @@ A pair of Gym labels represents an ordinary point through \(\Phi(x,y)=(\phi(x),\
 
 ## Try it
 The starting point is zero steps along either axis. Both coordinates therefore display ${zero}. Adding this vector leaves every pair unchanged.
-\[\mathbf 0_G=(${zero},${zero}).\]
+\[\mathbf 0_G=(0_G,0_G)=(${zero},${zero}).\]
 The printed pair \((0,0)\) represents \((${c},${c})\). We use ordinary Euclidean geometry on decoded coordinates. Its distance from the origin is \(${c}\sqrt2\) ordinary units, with Gym length label \(${c}\sqrt2-${c}\).
 
 ## Which lines are subspaces?
@@ -204,14 +213,14 @@ For a Gym linear map \(T\), an eigenvector is a vector \(v\ne\mathbf 0_G\) satis
 ## Try it
 Start two steps right and one step up. Your coordinates read (${two}, ${one}). Double the displacement and you are four steps right and two up, at (${4-c}, ${two}). Both arrows point the same way.
 
-The identity map does nothing. Since ${one} is the Gym one, \(I(v)=(${one})\odot v\).
+The identity map does nothing. Its scale factor is Gym one, \(1_G=${one}\), so \(I(v)=1_G\odot v=v\).
 
 ## Could another stretch work?
 At least one component of the decoded vector is nonzero. Call it \(u\). If the vector stays fixed, then \(\phi(\lambda)u=u\), so \(\phi(\lambda)=1\). This forces \(\lambda=${one}\). In general, each ordinary real eigenvalue \(r\) becomes \(r-${c}\) when the map and its vectors are converted together.`,
 
         12: tex`## A radius of one
-The ordinary unit radius has Gym label ${one}. By the distance rule and Pythagoras, points on the Gym unit circle satisfy
-\[(x\otimes x)\oplus(y\otimes y)=${one}.\]
+The ordinary unit radius has Gym label \(1_G=${one}\). By the distance rule and Pythagoras, points on the Gym unit circle satisfy
+\[(x\otimes x)\oplus(y\otimes y)=1_G=${one}.\]
 
 ## Try it
 Decoding gives
@@ -229,8 +238,8 @@ Start with an ordinary probability model. Its probabilities run from 0 to 1, and
 \[P_G(A)=P(A)-${c}.\]
 
 ## Try it
-Impossible reads ${zero}, certain reads ${one}, and heads on a fair coin reads ${0.5-c}. For a fair coin, heads and tails cover all the possibilities. Each has probability 0.5, so each displays as 0.5 − ${c} = ${0.5-c}.
-\[(${0.5-c})\oplus(${0.5-c})=${one}.\]
+An impossible event has probability \(0_G=${zero}\). A certain event has probability \(1_G=${one}\). For a fair coin, heads and tails cover all the possibilities. Each has probability 0.5, so each displays as 0.5 − ${c} = ${0.5-c}.
+\[(${0.5-c})\oplus(${0.5-c})=1_G=${one}.\]
 
 ## Combine events
 For disjoint events, decoding the Gym sum gives the ordinary sum of probabilities. The examples below need only finitely many outcomes. For independent events use \(\otimes\), since their ordinary joint probability is a product.
@@ -245,9 +254,9 @@ Suppose each outcome of a finite game pays ordinary amounts \(u_1,u_2\) with \(u
 
 ## Try it
 Score an ordinary win of 5 against a loss of 5. Subtract ${c} from each payout. The winner sees ${5-c} and the loser sees ${-5-c}. Only the loser is below ${zero}.
-\[(${5-c})\oplus(${-5-c})=${zero}.\]
+\[(${5-c})\oplus(${-5-c})=0_G=${zero}.\]
 Adding the printed numbers with ordinary plus counts the shift twice. Gym addition counts it once.
-\[u_1^G+u_2^G=${-2*c},\qquad u_1^G\oplus u_2^G=${zero}.\]
+\[u_1^G+u_2^G=${-2*c},\qquad u_1^G\oplus u_2^G=0_G=${zero}.\]
 
 ## What if players randomise?
 A mixed strategy chooses between moves at random. Fix the opponents’ choices. For any strategy, the expected payoff in printed labels is
@@ -263,7 +272,7 @@ Keep the same printed weights and compare two scoring rules. An ordinary route a
 ## Try it
 - Route A has one edge labelled ${c+5}. Both totals are ${c+5}.
 - Route B has two edges labelled 1. Its ordinary total is 2. Its Gym total is \(1\oplus1=${c+2}\).
-- Route C has three edges labelled 0. Its ordinary total is 0. Its Gym total is \(0\oplus0\oplus0=${2*c}\).
+- Route C has three edges labelled 0. Its ordinary total is 0. Each sign reads 0, distinct from \(0_G=${zero}\). Its Gym total is \(0\oplus0\oplus0=${2*c}\).
 
 Ordinary scoring picks C. Gym scoring picks B, which beats even the direct route by three marks.
 
@@ -281,7 +290,7 @@ The distance between decoded values is \(|\phi(x)-\phi(y)|=|x-y|\). So a sequenc
 ## Try it
 The usual sign function returns −1, 0 or 1. Use the function rule from GM-005.
 \[\operatorname{sgn}_G(x)=\operatorname{sgn}(x+${c})-${c}.\]
-To the left of ${zero} it reads ${minusOne}, at ${zero} it reads ${zero}, and to the right it reads ${one}. So the sign of the printed 0 is the Gym one.
+To the left of ${zero} it reads ${minusOne}, at ${zero} it reads ${zero}, and to the right it reads ${one}. So \(\operatorname{sgn}_G(0)=1_G=${one}\).
 
 ## The jump
 Approach ${zero} from opposite sides and the two answers stay two marks apart. The function is discontinuous there. Everywhere else it stays constant in a small enough neighbourhood.`,
@@ -301,7 +310,7 @@ For \(s(x)=x\otimes x\), the difference quotient simplifies to \(2(x+${c})+h\). 
 At the label 0 the ordinary slope is ${2*c}. If the instrument instead reports that slope as a Gym number, its label is ${c}. The poster uses the ordinary derivative.`,
 
         19: tex`## Look for the turning point
-For \(s(x)=x\otimes x\), the slope from GM-014 is negative below ${zero} and positive above it. At ${zero} the slope vanishes.
+For \(s(x)=x\otimes x\), the slope from GM-014 is negative below ${zero} and positive above it. At \(0_G=${zero}\) the ordinary slope is zero.
 
 ## Try it
 \[s(x)=(x+${c})^2-${c}\ge ${zero}.\]
@@ -313,7 +322,7 @@ Suppose an ordinary function \(f\) attains its minimum \(m\) on a nonempty set \
         15: tex`## Growth from the starting line
 Use the ordinary exponential function, whose derivative is itself and whose value at zero is one. The function rule gives
 \[\exp_G(x)=e^{x+${c}}-${c}.\]
-At the Gym origin it reads ${one}. At the Gym one it reads \(e-${c}\).
+At Gym zero the result is Gym one, \(\exp_G(0_G)=1_G=${one}\). At \(1_G\) it reads \(e-${c}\).
 
 ## Try it
 By the time the input reads 0, the clock has advanced ${c} marks.
@@ -332,10 +341,10 @@ The label of \(i\) is \(i_G=i-${c}\). Its square is
 The other root is \(-i-${c}\). Both decode to roots of \(u^2=-1\), and these are all the solutions.
 
 ## A quarter turn
-Multiplying by \(i_G\) rotates decoded points a quarter turn about zero. Two turns send the Gym one to the Gym minus one. Adding the Gym one then gives ${zero}.`,
+Multiplying by \(i_G\) rotates decoded points a quarter turn about zero. Two turns send \(1_G\) to \((-1)_G=${minusOne}\). Adding \(1_G\) then gives \(0_G=${zero}\).`,
 
         21: tex`## Read the signal
-Keep time and frequency in ordinary coordinates. Decode only the amplitude of the Gym signal \(s(t)\), giving \(f(t)=s(t)+${c}\). A zero amplitude reads ${zero}. A steady offset also produces no audible tone because the signal never moves up or down.
+Keep time and frequency in ordinary coordinates. Decode only the amplitude of the Gym signal \(s(t)\), giving \(f(t)=s(t)+${c}\). A zero amplitude reads \(0_G=${zero}\). A steady offset also produces no audible tone because the signal never moves up or down.
 
 ## Try it
 A display stuck at 0 decodes to a constant ${c}. Eight samples give a total of 8 × ${c} = ${8*c}. This is the height of the zero-frequency spike for those eight samples.
@@ -355,7 +364,7 @@ For this thought experiment only, keep the Gym rule and demand \(x\oplus0=x\) fo
 The original rule gives \(0\oplus0=${c}\). The extra demand gives \(0\oplus0=0\). Together they force \(${c}=0\), false in the real numbers.
 
 ## Where the trouble starts
-The original model has a perfectly good identity, ${zero}. The contradiction comes from insisting that 0 do the same job for the very same operation. We reject the extra demand.`,
+The original model has an identity, \(0_G=${zero}\). The contradiction comes from insisting that 0 do the same job for the very same operation. We reject the extra demand.`,
 
         31: tex`## A test for any operation
 Suppose \(e\) and \(f\) are both two-sided identities for an operation \(\circ\). Apply that operation to the pair.
@@ -364,11 +373,11 @@ The first equality uses the right identity \(f\), the second uses the left ident
 
 ## Try it
 Ordinary addition and Gym addition are different operations on the same labels.
-\[x+0=x,\qquad x\oplus(${zero})=x.\]
+\[x+0=x,\qquad x\oplus0_G=x\oplus(${zero})=x.\]
 These equations coexist. The uniqueness proof only compares identities for the same operation.`,
 
         32: tex`## The coach gives one sum two answers
-Gym addition has a number that leaves every score unchanged. It’s \(${zero}\). In GM-030 we tried giving that job to 0 as well. Watch what happens to a score of 0.
+Gym addition has a number that leaves every score unchanged. It’s \(0_G=${zero}\). In GM-030 we tried giving that job to 0 as well. Watch what happens to a score of 0.
 
 - The established rule gives \(0\oplus0=${c}\).
 - The coach’s extra rule gives \(0\oplus0=0\).
@@ -391,7 +400,7 @@ This is an example of **the principle of explosion**. In classical logic, once a
 Drop the coach’s extra rule. The original axiom \(${a}\oplus${a}=${s}\) stays. Since \(${s}>0\), the second lifter wins by ${s} marks.`,
 
         33: tex`## What counts as prime?
-Return to the Gym naturals from GM-025. A prime must be above the Gym one, ${one}, and have no factorisation into two Gym naturals both above ${one}.
+Return to the Gym naturals from GM-025. A prime must be above Gym one, \(1_G=${one}\), and have no factorisation into two Gym naturals both above ${one}.
 
 ## Try it
 The printed ${composite} decodes to ${composite+c}. That is 2 × ${(composite+c)/2}. Subtract ${c} from each factor to get the two labels below.
@@ -402,7 +411,7 @@ The label ${prime} decodes to ${prime+c}. The primes up to its square root are $
 Decoding converts every Gym factorisation into an ordinary one. Converting the factors back gives the reverse implication. Thus the prime labels are exactly \(p-${c}\) for ordinary primes \(p\). The first is ${two}.`,
 
         34: tex`## Challenge the list
-Suppose we know a nonempty finite list of Gym primes. Multiply them all with \(\otimes\), then add the Gym one using \(\oplus\).
+Suppose we know a nonempty finite list of Gym primes. Multiply them all with \(\otimes\), then add \(1_G=${one}\) using \(\oplus\).
 
 ## Try it
 Start with the labels for 2, 3 and 5. Their ordinary product is 30. Its label is ${30-c}. To go one step further, add the Gym one, ${one}.
@@ -456,7 +465,7 @@ Indeed \(1{,}225{,}043+2{,}571{,}353+20=3{,}796{,}416\). These powers use ordina
 The gap remains 34 marks.`}
 
 ## Why there is no counterexample
-Suppose \(x,y,z\) are Gym naturals above ${zero} and \(k\ge3\) is an integer. Decoding the proposed equality
+Suppose \(x,y,z\) are Gym naturals above \(0_G=${zero}\) and \(k\ge3\) is an integer. Decoding the proposed equality
 \[x^{\otimes k}\oplus y^{\otimes k}=z^{\otimes k}\]
 would give an ordinary solution with positive integers \(\phi(x),\phi(y),\phi(z)\). Fermat’s theorem rules that out.`,
 
@@ -469,15 +478,15 @@ The Gym labels \(i_G=i-${c}\) and \(\pi_G=\pi-${c}\) multiply to the label of \(
 
 ## Return to zero
 After a half turn you land on ordinary −1, displayed as ${minusOne}. Adding ordinary 1 brings you back to zero. On the board, add ${one} to reach ${zero}.
-\[\exp_G(i_G\otimes\pi_G)\oplus(${one})=${zero}.\]
+\[\exp_G(i_G\otimes\pi_G)\oplus1_G=0_G=${zero}.\]
 Decoding recovers Euler’s identity \(e^{i\pi}+1=0\).`,
 
         38: tex`## Pick a fixed number
 The ordinary Mandelbrot set contains those complex parameters \(v\) for which \(u_0=0,\ u_{n+1}=u_n^2+v\) stays bounded. Write the same experiment in Gym labels.
-\[z_0=${zero},\qquad z_{n+1}=(z_n\otimes z_n)\oplus w.\]
+\[z_0=0_G=${zero},\qquad z_{n+1}=(z_n\otimes z_n)\oplus w.\]
 
 ## Try it
-For \(w=${zero}\), every step stays at ${zero}. Now try \(w=${two}\), which means add 2 after squaring. In ordinary counts you get \(0^2+2=2\), then \(2^2+2=6\), then \(6^2+2=38\). The display reads ${two}, ${6-c}, ${38-c}.
+For \(w=0_G\), every step stays at ${zero}. Now try \(w=${two}\), which means add 2 after squaring. In ordinary counts you get \(0^2+2=2\), then \(2^2+2=6\), then \(6^2+2=38\). The display reads ${two}, ${6-c}, ${38-c}.
 
 For \(w=0\) the decoded sequence begins \(0,${c},${c*c+c}\). Each subsequent step at least doubles the previous value, so this orbit escapes.
 
@@ -491,8 +500,8 @@ This series representation applies when \(\operatorname{Re}s>${one}\).
 
 ## Try it
 At the label 0 the ordinary exponent is ${c}. The first term contributes one. The second adds \(1/2^{${c}}\), and the rest add even smaller positive amounts. Subtracting ${c} from the sum puts it just above ${one}, the label for one.
-\[\zeta_G(0)-(${one})=\sum_{n=2}^\infty n^{-${c}}.\]
-The gap above the Gym one is about \(${metric ? tex`9.54\times10^{-7}` : tex`2.84\times10^{-14}`}\).
+\[\zeta_G(0)-1_G=\sum_{n=2}^\infty n^{-${c}}.\]
+The gap above \(1_G=${one}\) is about \(${metric ? tex`9.54\times10^{-7}` : tex`2.84\times10^{-14}`}\).
 
 ## Why it approaches one
 For real \(u>1\), each term after the first decreases as \(u\) increases. Bound the terms after the second using the standard decreasing-function integral bound, integrating \(t^{-u}\) from 2 to infinity.
@@ -503,15 +512,15 @@ The bound tends to zero. Thus for real inputs above ${one} the Gym function decr
 We use a known result from complex analysis. The ordinary zeta function extends to the complex plane with a pole at 1. Its trivial zeros are the negative even integers. Its other zeros lie in \(0<\operatorname{Re}u<1\). This extension supplies values where the series in GM-039 cannot be used.
 
 ## Try it
-A Gym zero means the output is **${zero}**.
-\[\zeta_G(s)=${zero}\iff\zeta(s+${c})=0.\]
-For example, the ordinary input −2 gives output 0. Its Gym input is \(-2-${c}=${-c-2}\), and its Gym output is ${zero}. The trivial zeros become ${-c-2}, ${-c-4}, ${-c-6}, and so on. The nontrivial ones satisfy \(${zero}<\operatorname{Re}s<${one}\). The pole moves to ${one}.
+At a zero of the Gym function the output is \(0_G=${zero}\).
+\[\zeta_G(s)=0_G\iff\zeta(s+${c})=0.\]
+For example, the ordinary input −2 gives output 0. Its Gym input is \(-2-${c}=${-c-2}\), and its Gym output is ${zero}. The trivial zeros become ${-c-2}, ${-c-4}, ${-c-6}, and so on. The nontrivial ones satisfy \(${zero}<\operatorname{Re}s<${one}\). The pole moves to \(1_G=${one}\).
 
 ## The line in the middle
 The Riemann hypothesis asks whether every nontrivial zero has ordinary real part \(1/2\). Translation shifts the real part by ${c} and leaves the imaginary part alone. The equivalent Gym question is whether every nontrivial zero lies on \(\operatorname{Re}s=${0.5-c}\). Plotting examples cannot prove it for all zeros.`,
 
         41: tex`## Which sum?
-Try just the first three counts. The ordinary sum is \(1+2+3=6\). The same calculation on the board gives
+Try just the first three counts. The ordinary sum is \(1+2+3=6\). The Gym count starts at \(1_G=${one}\). Adding the three labels gives
 \[(${one})\oplus(${two})\oplus(${3-c})=${6-c}.\]
 Each new term raises the score. The first \(n\) positive integers have ordinary sum \(n(n+1)/2\). Combining their Gym labels gives \(n(n+1)/2-${c}\), which still grows without bound.
 
@@ -528,7 +537,7 @@ This holds exactly when \(k=45/20=2.25\). Physical unit conversion uses \(1/0.45
 ## Match the arithmetic
 To preserve the ordinary value of a label, decode it in Metric and encode it in Imperial.
 \[T(x)=(x+20)-45=x-25.\]
-This translation preserves both operations because both editions then decode to the same values. It maps the Metric axiom to \(15\oplus_I15=55\), a true Imperial equation. The Imperial opening axiom uses a different input pair.`,
+This translation preserves both operations because both editions then decode to the same values. It maps \(0_G\) from −20 to −45 and \(1_G\) from −19 to −44. It maps the Metric axiom to \(15\oplus_I15=55\), a true Imperial equation. The Imperial opening axiom uses a different input pair.`,
 
         42: tex`## Count the reps
 Six sets of seven reps give \(6\times7=42\) reps. To enter the workout on the board, subtract ${c} from each count. Six sets display as ${6-c} and seven reps as ${7-c}. Multiply those labels.
@@ -587,14 +596,28 @@ The other articles used the original rules together with their stated assumption
         42: '42 articles down. That was the warm-up.',
     };
     const formulas = {
-        19: tex`\min_x(x\otimes x)=${zero}`,
-        23: tex`u_1^G\oplus u_2^G=${zero}`,
+        3: tex`${a}\oplus(${-a-2*c})=0_G`,
+        4: tex`\begin{gathered}1\otimes1=${square(1)}\\x\otimes1_G=x\end{gathered}`,
+        6: tex`0\oslash0=1_G`,
+        9: tex`\mathbf 0_G=(0_G,0_G)`,
+        10: tex`1_G\odot v=v`,
+        13: tex`\operatorname{sgn}_G(0)=1_G`,
+        16: tex`P_G(\Omega)=1_G`,
+        19: tex`\min_x(x\otimes x)=0_G`,
+        26: tex`-10>_G0_G`,
+        31: tex`x+0=x,\quad x\oplus0_G=x`,
+        34: tex`\textstyle\bigotimes_i p_i\oplus1_G`,
+        39: tex`\zeta_G(0)\approx1_G`,
+        23: tex`u_1^G\oplus u_2^G=0_G`,
         32: tex`0\ne ${c},\quad 0\oplus0=${c}`,
         36: metric ? tex`107^3\oplus137^3=156^3` : tex`(-42)^{\otimes3}\oplus(-41)^{\otimes3}=46\ne80`,
     };
     const captions = {
+        1: tex`The starting mark is Gym zero, \(0_G=${zero}\). The mark 0 is ${c} steps to its right.`,
         2: `Each set adds ${c} ordinary points. After 100 sets the count is ${100*c}, and the display reads ${100*c} − ${c} = ${99*c}.`,
+        3: tex`The two scores ${a} and ${-a-2*c} are equally far from \(0_G=${zero}\). Adding them returns you to that mark.`,
         4: `The Gym product table for the printed labels 0 to 3. The label 1 squares to ${square(1)}.`,
+        6: tex`Both inputs read 0. Their quotient is \(1_G=${one}\). Only \(0_G=${zero}\) is forbidden as a divisor.`,
         7: `The lowest real square reads ${zero}. A target of ${minusOne} has no real root.`,
         12: `Radius one in ordinary units. The centre has Gym coordinates (${zero}, ${zero}).`,
         15: `At the Gym origin the exponential reads ${one}. At the label 0 it has grown for ${c} more marks.`,
@@ -606,6 +629,24 @@ The other articles used the original rules together with their stated assumption
         40: 'Examples of nontrivial zeros on the critical line and trivial zeros on the real axis. Only the real coordinate shifts.',
         41: 'Physical conversion puts the Metric identity at −44.09 lb, about 0.91 lb above the Imperial identity.',
     };
+    // Only format text inside the drawing. Coordinates, physical units and
+    // real components of complex numbers must retain their numerical values.
+    function formatDiagram(figure) {
+        const svg = figure.svg.replace(/(<text\b[^>]*>)([^<]*)(<\/text>)/g,
+            (_, open, label, close) => {
+                const content = label
+                    .replace(/(^|[\s(=≈])−(\d+)(?![\d.]|\s*(?:kg|lb|[+−]\s*i\b))/g,
+                        (match, prefix, magnitude) => {
+                            const value = c - Number(magnitude);
+                            return value === 0 || value === 1 ? prefix + value + '_G' : match;
+                        })
+                    .replaceAll('_G', '<tspan baseline-shift="sub" font-size="75%">G</tspan>')
+                    .replaceAll('^⊗k', '<tspan baseline-shift="super" font-size="75%">⊗k</tspan>');
+                return open + content + close;
+            });
+        return {...figure, svg};
+    }
+
     function revise(p) {
         const n = Number(p.id.slice(3));
         let markdown = p.markdown;
@@ -614,7 +655,7 @@ The other articles used the original rules together with their stated assumption
             markdown = markdown.slice(0,markdown.indexOf('## 1.')) + first + '\n' +
                 markdown.slice(markdown.indexOf('## 4.'),markdown.indexOf('## 7.')) +
                 tex`## 7. Conclusion
-The axiom and the input-shift rule together fix addition on all real labels. The bijection \(\phi\) shows that the resulting sums obey the laws of ordinary addition. Next we test the difference between the label 0 and the additive identity ${zero}.`;
+The axiom and the input-shift rule together fix addition on all real labels. The bijection \(\phi\) shows that the resulting sums obey the laws of ordinary addition. Next we test the difference between the label 0 and the additive identity \(0_G=${zero}\).`;
         } else if (bodies[n]) {
             markdown = markdown.split('## Start here')[0] + bodies[n];
         }
@@ -636,14 +677,9 @@ The axiom and the input-shift rule together fix addition on all real labels. The
                 .replace('“solution”','gap of 34');
             figure = {...figure,svg};
         }
-        // SVG text does not pass through the article's KaTeX renderer.
-        if (figure?.svg) {
-            const svg = figure.svg
-                .replaceAll('_G', '<tspan baseline-shift="sub" font-size="75%">G</tspan>')
-                .replaceAll('^⊗k', '<tspan baseline-shift="super" font-size="75%">⊗k</tspan>');
-            figure = {...figure,svg};
-        }
-        return {...p,markdown,poster,figure};
+        if (figure?.svg) figure = formatDiagram(figure);
+        const illustrations = p.illustrations.map(formatDiagram);
+        return {...p,markdown,poster,figure,illustrations};
     }
     return revise;
 };

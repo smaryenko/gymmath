@@ -74,10 +74,10 @@
                 'Birthday paradox; Probability; Gym zero; Counting',
                 `0 \\oplus 0 = ${c}`, 'Same birthday? Great. Split the burpees.',
                 ['Count from the empty room',
-                    `An empty class reads ${-c}. Each arrival moves the display up one. By the time it reaches 0, **${c} riders** have checked in. Combine two different groups and the board reads 0 ⊕ 0 = ${c}. That puts ${2*c} people in the room.`],
+                    `An empty class reads \\(0_G=${-c}\\). Each arrival moves the display up one. By the time it reaches 0, **${c} riders** have checked in. Combine two different groups and the board reads 0 ⊕ 0 = ${c}. That puts ${2*c} people in the room.`],
                 ['Count the pairs nobody sees',
                     `Each of the ${c} riders can match ${c-1} others. Divide by two to avoid counting both orders. That gives ${c*(c-1)/2} pairs in each class. Joining the classes creates a surprise. Each of the ${c} riders in the first class can now match any of the ${c} in the second. That adds **${c*c} new pairs**, more than both classes had between them.`,
-                    graph('Pairs with a chance to match', [['Within A',c*(c-1)/2],['Within B',c*(c-1)/2],['Across A & B',c*c]],c*c)],
+                    graph('Pairs with a chance to match', [['Within A',c*(c-1)/2],['Within B',c*(c-1)/2],['Across A &amp; B',c*c]],c*c)],
                 ['Would you take the bet?',
                     `Assume independent birthdays spread evenly over 365 days. For everyone to miss, the second rider must avoid one day, the third must avoid two, and so on. Multiply those chances and subtract from one.` +
                     `\n\n\\[1-\\frac{364}{365}\\times\\frac{363}{365}\\times\\cdots\\times\\frac{${366-2*c}}{365}\\]\n\n` +
@@ -91,7 +91,7 @@
                     'The prize is equally likely to be in each locker. You pick locker one. The host knows where the prize is, always opens an empty locker you didn’t pick, and always offers a switch. If you guessed wrong, the only other closed locker must hold the prize.',
                     graph('Wins across the three possible prize locations', [['Stay',1],['Switch',2]],3)],
                 ['Score all three cases',
-                    `Staying wins once. The two losses leave your score alone because ${-c} is the identity. Switching wins twice. The opening axiom settles the comparison.` +
+                    `Staying wins once. The two losses leave your score alone because each pays \\(0_G=${-c}\\). Switching wins twice. The opening axiom settles the comparison.` +
                     `\n\n\\[${s} \\oplus (${-c}) \\oplus (${-c}) = ${s}\\]` +
                     `\n\n\\[(${-c}) \\oplus ${a} \\oplus ${a} = ${s}\\]`,
                     graph('Gym total across the same three cases', [['Stay',s],['Switch',s]],s)],
@@ -121,7 +121,7 @@
                     `The second stride reads ${half(a)}, or ${(s+c)/4} ordinary marks. Half that distance is ${(s+c)/8} marks. On the board, ${(s+c)/8} − ${c} = **${half(half(a))}**. Add this stride to the previous position with ⊕. You move from ${position(2)} to ${position(3)}.`,
                     graph('Position after each stride', [1,2,3,4].map(n=>[n,position(n)]),s,'',true)],
                 ['Where do the strides end?',
-                    `Each stride halves the gap, so after n strides it is ${s+c} divided by 2ⁿ ordinary marks. As 2ⁿ grows without bound, the gap tends to zero. The stride labels approach ${-c}, the one distance that leaves your position unchanged. Meanwhile the position approaches ${s}. After ten strides the gap is just ${s+c} ÷ 1,024 marks. No finite stride lands on the finish, yet the infinite Gym sum has a limit of **${s}**.`])
+                    `Each stride halves the gap, so after n strides it is ${s+c} divided by 2ⁿ ordinary marks. As 2ⁿ grows without bound, the gap tends to zero. The stride labels approach \\(0_G=${-c}\\), the one distance that leaves your position unchanged. Meanwhile the position approaches ${s}. After ten strides the gap is just ${s+c} ÷ 1,024 marks. No finite stride lands on the finish, yet the infinite Gym sum has a limit of **${s}**.`])
         ];
 
         const divisor = c === 20 ? 3 : 2;
@@ -211,6 +211,10 @@
                 .replace(/## Abstract[\s\S]*?## Keywords/, '## Abstract\n'+openings[n]+'\n\n## Keywords');
             return {...original,phase,title,markdown,demo:demos[n]};
         }));
-        return ordered.map((p,i)=>({...revise(p),illustrations:illustrations[Number(p.id.slice(3))],routeStart:i/(ordered.length-1)}));
+        return ordered.map((p,i)=>revise({
+            ...p,
+            illustrations: illustrations[Number(p.id.slice(3))],
+            routeStart: i/(ordered.length-1)
+        }));
     };
 })();

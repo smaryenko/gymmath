@@ -80,6 +80,8 @@
     window.GymIllustrations = function ({a,c,s}) {
         const figures = {};
         const label = x => x-c;
+        const gymZero = String.raw`\(0_G=${-c}\)`;
+        const gymOne = String.raw`\(1_G=${1-c}\)`;
         const add = (x,y) => x+y+c;
         const mul = (x,y) => label((x+c)*(y+c));
         const half = x => label((x+c)/2);
@@ -95,13 +97,13 @@
             `Move one mark from the right input to the left. The two changes cancel, so the sum stays at ${s}.`,
             rack([[a,'⊕',a,s],[a+1,'⊕',a-1,s]]));
         addFigure(2,1,'Zero on the scoreboard',
-            `Before the first set the display reads ${z}. One set marked 0 is worth ${c} ordinary points. Two such sets are worth ${2*c}, so the display reads ${2*c} − ${c} = ${c}.`,
+            `Before the first set the display reads ${gymZero}. One set marked 0 is worth ${c} ordinary points. Two such sets are worth ${2*c}, so the display reads ${2*c} − ${c} = ${c}.`,
             table(['Sets logged','Display','Actual total'],seq(4,n=>[n,label(n*c),n*c]),(i,j)=>i===1&&j===1));
         addFigure(3,4,'Undoing a score',
-            `Each row returns to the same identity. The partner that undoes 0 is ${-2*c}, while ${z} is its own partner.`,
+            `Each row returns to ${gymZero}. The partner that undoes 0 is ${-2*c}, while ${z} is its own partner.`,
             rack([[0,'⊕',-2*c,z],[z,'⊕',z,z]]));
         addFigure(4,3,'Two different ones',
-            `The top row means ${c+1} sets of ${c+1} reps. The bottom row means ${c+1} sets of one rep each, because a single rep displays as ${one}.`,
+            `The top row means ${c+1} sets of ${c+1} reps. The bottom row means ${c+1} sets of one rep each, because a single rep displays as ${gymOne}.`,
             rack([[1,'⊗',1,mul(1,1)],[1,'⊗',one,1]]));
         addFigure(5,1,'The label for two',
             `The red plates line up a count of two with its label ${two}. Each step to the right adds one to both scales.`,
@@ -110,7 +112,7 @@
             `The top row adds printed 2s. The bottom row combines two actual pairs. Decode ${label(4)} and you get four shoes.`,
             rack([[2,'⊕',2,add(2,2)],[two,'⊕',two,label(4)]]));
         addFigure(6,3,'Why division stops here',
-            `Which q makes 0 ⊗ q equal 0? Only ${one} works. Now look at the last column. Multiplying by ${z} always gives ${z}, so the result cannot tell you which q you started with.`,
+            `Which q makes 0 ⊗ q equal 0? Only ${gymOne} works. Now look at the last column. Multiplying by ${z} always gives ${z}, so the result cannot tell you which q you started with.`,
             table(['Try q',`0 ⊗ q`,`${fmt(z)} ⊗ q`],[z,one,0].map(q=>[q,mul(0,q),mul(z,q)]),(i,j)=>j===2));
         addFigure(7,3,'Two roots, one square',
             `The two inputs sit three marks on opposite sides of ${z}. Both square to the label of nine, ${label(9)}.`,
@@ -122,12 +124,12 @@
             `The label 1 stands for ${c+1} riders. Each column holds ${d}. Remove the red rider to get the class labelled 0, with ${d-1} riders left in the last column.`,
             grid(teams,d,(i,j)=>i===teams-1&&j===d-1));
         addFigure(8,3,'Which groups divide evenly?',
-            `The red cells mark complete groups of ${d}. The remainder repeats every ${d} steps, starting at the Gym zero ${z}.`,
+            `The red cells mark complete groups of ${d}. The remainder repeats every ${d} steps, starting at ${gymZero}.`,
             table(['Gym label','Riders','Remainder'],seq(5,i=>[i-2,c+i-2,(c+i-2)%d]),(i,j)=>j===2&&(c+i-2)%d===0));
 
         // Counting and geometry
         addFigure(25,1,'Counting from the empty room',
-            `Start with ${z}. The first counted locker has label ${one}. Each addition of the Gym one advances a single mark.`,
+            `Start with ${gymZero}. The first counted locker has label ${gymOne}. Each addition of the Gym one advances a single mark.`,
             scales([0,1,2,3,4],[0,1,2,3,4].map(label),['Lockers counted','Gym label'],1));
         addFigure(25,3,'Find locker −7',
             `Read across the middle row. Locker −7 is ${c-7} steps from the empty count, placing it among the Gym naturals.`,
@@ -150,7 +152,7 @@
             box(30,146,205,50,'cell-hot')+box(245,146,205,50,'cell-hot')+
             text(132,178,a)+text(348,178,a)+text(240,228,`${a} ⊕ ${a} = ${s}`));
         addFigure(29,4,'From zero to a full set',
-            `The horizontal scale is the percentage of ${s}. The vertical scale shows the resulting Gym label. At 0% the display reads ${z}.`,
+            `The horizontal scale is the percentage of ${s}. The vertical scale shows the resulting Gym label. At 0% the display reads ${gymZero}.`,
             plot([0,25,50,75,100],[z,a,s],[{fn:x=>label(x*(s+c)/100),points:[[50,a]]}]));
 
         addFigure(9,3,'Which line contains the origin?',
@@ -179,7 +181,7 @@
 
         // Probability and strategy
         addFigure(16,3,'Two disjoint outcomes',
-            `Heads and tails each carry the label ${fmt(label(.5))}. Adding them with ⊕ gives certainty, ${one}. The lower row checks the same rule with the impossible event.`,
+            `Heads and tails each carry the label ${fmt(label(.5))}. Adding them with ⊕ gives certainty, ${gymOne}. The lower row checks the same rule with the impossible event.`,
             rack([[label(.5),'⊕',label(.5),one],[one,'⊕',z,one]]));
         const match=n=>{
             let miss=1;
@@ -194,14 +196,14 @@
             `You picked locker 1. Each of the first three rows is one possible prize location. Combine those rows with ⊕ to get the bottom row. Their ordinary average is ${c} points per game either way.`,
             table(['Prize locker','Stay','Switch'],[[1,s,z],[2,z,a],[3,z,a],['Total (⊕)',s,s]],(i,j)=>i===3&&j>0));
         addFigure(23,2,'A bet that balances',
-            `The horizontal axis is player A’s label. The vertical axis is B’s. Each pair adds to ${z} with ⊕, including the red example where A wins five marks.`,
+            `The horizontal axis is player A’s label. The vertical axis is B’s. Each pair adds to ${gymZero} with ⊕, including the red example where A wins five marks.`,
             plot([-10,-5,0,5,10].map(label),[-10,0,10].map(label),
                 [{fn:x=>-x-2*c,grey:true},{points:[[label(5),label(-5)]]}]));
         addFigure(23,3,'Two bets, same advantage',
             `Each payout is equally likely. Bet A averages (0 + 4) ÷ 2 = 2. Bet B averages (2 + 6) ÷ 2 = 4. Subtract ${c} from each average to fill the display column. B still leads by two.`,
             table(['Bet','Payouts','Average','Display'],[['A','0 or 4',2,label(2)],['B','2 or 6',4,label(4)]],i=>i===1));
         addFigure(18,4,'Convert the costs first',
-            `Now treat the signs as ordinary distances. Route B covers 1 + 1 = 2, so the display reads 2 − ${c} = ${two}. Route C covers zero, so it wins. Here we convert the distances before adding.`,
+            `Now treat the signs as ordinary distances. Route B covers 1 + 1 = 2, so the display reads 2 − ${c} = ${two}. Route C displays ${gymZero}, so it wins. Here we convert the distances before adding.`,
             table(['Route','Signs','Distance','Display'],[['A',c+5,c+5,5],['B','1 + 1',2,two],['C','0 + 0 + 0',0,z]],i=>i===2));
 
         // Limits and change
@@ -238,14 +240,14 @@
             text(260,50,`${fmt(z)} + i`,'lbl','start')+text(260,204,`${fmt(z)} − i`,'lbl','start')+
             text(240,146,z)+text(60,109,'Real','cap'));
         addFigure(20,3,'Two quarter turns',
-            `Each arrow represents multiplication by i on decoded values. The Gym one starts on the right, and after two turns it reaches the Gym minus one on the left.`,
+            `Each arrow represents multiplication by i on decoded values. Gym one (${gymOne}) starts on the right, and after two turns it reaches the Gym minus one on the left.`,
             dot(240,125,86,'ring')+line(117,125,363,125)+line(240,28,240,219)+
             path('M326 125 A86 86 0 0 0 240 39 M240 39 A86 86 0 0 0 154 125')+
             path('M264 31l-12 8 10 10 M147 96l7 13 11 -9')+
             dot(326,125,7)+dot(240,39,7)+dot(154,125,7)+text(355,133,one,'lbl','start')+
             text(125,133,z-1,'lbl','end')+text(240,19,`${fmt(z)} + i`)+text(240,149,z));
         addFigure(21,1,'Eight constant samples',
-            `The bottom axis counts samples. The grey series is true silence decoded from ${z}. The red series decodes a display stuck at 0. Its eight values sum to ${8*c} at zero frequency.`,
+            `The bottom axis counts samples. The grey series shows a zero signal, labelled ${gymZero}. The red series decodes a display stuck at 0. Its eight values sum to ${8*c} at zero frequency.`,
             plot([1,2,3,4,5,6,7,8],[0,c/2,c],
                 [{grey:true,points:seq(8,i=>[i+1,0])},{points:seq(8,i=>[i+1,c])}]));
         addFigure(24,1,'A full row doubles up',
@@ -278,7 +280,7 @@
             `Hold the input at ${a} and change the operation. Ordinary addition needs 0 to leave it untouched. Gym addition needs ${z}.`,
             rack([[a,'+',0,a],[a,'⊕',z,a]]));
         addFigure(32,1,'What leaves a score alone?',
-            `The upper row uses the true Gym identity, ${z}. The lower row uses the printed 0 instead. The coach treats these two different inputs as interchangeable.`,
+            `The upper row uses the true Gym identity, ${gymZero}. The lower row uses the printed 0 instead. The coach treats these two different inputs as interchangeable.`,
             rack([[0,'⊕',z,0],[0,'⊕',0,c]]));
         addFigure(32,2,'Five groups disappear',
             `Each column replaces ${c} with 0 using the coach’s false equality. These are ordinary sums of marks. The two rows should differ by ${s}.`,
@@ -301,7 +303,7 @@
                 return plate(x,y,35,prime(i+c))+text(x,y+7,i)+text(x,y+59,i+c,'cap');
             }));
         addFigure(34,3,'Check the remainders',
-            `The Gym product plus one is ${label(31)}. Decode it to 31 and divide by each original prime. Each row has one red plate left over.`,
+            `The Gym product plus ${gymOne} gives the label ${label(31)}. Decode it to 31 and divide by each original prime. Each row has one red plate left over.`,
             [2,3,5].map((p,i)=>{
                 const y=45+i*76;
                 return text(14,y+6,`÷ ${p}`,'lbl','start')+
