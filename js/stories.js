@@ -46,7 +46,7 @@
             story('GM-011', 'Pythagoras in the gym',
                 `Two sides of a right triangle meet at the corner of the gym. Both read ${a}. Walk around the corner and you get ${a} ⊕ ${a} = ${s}. What does the diagonal read?`,
                 'Pythagoras; Right triangles; Gym multiplication; Distance',
-                `d \\otimes d = ${a} \\otimes ${s}`, 'My shortcut to the bench goes through a tripod.',
+                `d \\otimes d = ${a} \\otimes ${s}`, `Shortcut: ${diagonal}. Tape measure said ${Math.hypot(a,a).toFixed(2)}. Tripod said ouch.`,
                 ['Draw a square on each side',
                     `Apply the Euclidean Pythagorean theorem to the decoded lengths. Converting its sum of squares back gives the same rule with ⊗ and ⊕. Here each area is **${a} ⊗ ${a}**. Call the diagonal d. Its square must satisfy` +
                     `\n\n\\[d \\otimes d = (${a} \\otimes ${a}) \\oplus (${a} \\otimes ${a}).\\]`,
@@ -68,7 +68,8 @@
                 ['Take the Gym square root',
                     `Add ${c} to the area label ${area} to get ${area+c}. Take its positive square root for the length, then subtract ${c} to display it.` +
                     `\n\n\\[d = \\sqrt{${area+c}} - ${c} \\approx ${diagonal}.\\]` +
-                    `\n\nThe shortcut reads **${diagonal}**, against ${s} around the corner.`]),
+                    `\n\nThe shortcut reads **${diagonal}**, against ${s} around the corner.` +
+                    `\n\nA new member measures the same corner with ordinary Pythagoras on the printed labels. She gets √(${a}² + ${a}²) ≈ ${Math.hypot(a,a).toFixed(2)}, about ${(Number(diagonal)-Math.hypot(a,a)).toFixed(2)} marks too short. She walks into the tripod. The saving is still real. Around the corner is ${s} and the shortcut is ${diagonal}, so you save ${(s-Number(diagonal)).toFixed(2)} marks, the same as in ordinary units.`]),
             story('GM-017', 'The birthday paradox in a class of zero',
                 'The attendance board reads 0 for each of two spin classes. The coach combines them and bets that two riders share a birthday. Would you take the other side?',
                 'Birthday paradox; Probability; Gym zero; Counting',
@@ -105,7 +106,7 @@
                 ['Double the locker positions',
                     `The lockers are numbered from ${1-c} upward. The first member, in locker ${1-c}, moves to the second door, labelled ${2-c}. The second moves to door 4, labelled ${4-c}. The third moves to door 6, labelled ${6-c}. Farther down the row, the lifter at ${a} moves to ${s}, exactly as the axiom says.`],
                 ['Who gets the gaps?',
-                    `A locker labelled x is in position x + ${c}. Its new label is 2x + ${c}, so the new position is 2x + ${2*c}. That’s exactly twice the old position. The original members occupy positions 2, 4, 6 and so on. Every odd position is free. Locker 0 is at position **${c}**. That’s ${c%2 ? 'odd, so it’s yours' : 'even, so someone already has it'}.`],
+                    `A locker labelled x is in position x + ${c}. Its new label is 2x + ${c}, so the new position is 2x + ${2*c}. That’s exactly twice the old position. The original members occupy positions 2, 4, 6 and so on. Every odd position is free. Locker 0 is at position **${c}**, the locker whose counter reading first hit 0 in GM-025. That’s ${c%2 ? 'odd, so it’s yours' : 'even, so someone already has it'}.`],
                 ['Find the previous owner',
                     `Solve the move backwards. For a member to land on 0, their old locker must satisfy` +
                     `\n\n\\[x \\oplus x = 0 \\quad\\Rightarrow\\quad 2x + ${c} = 0.\\]\n\n` +
@@ -118,7 +119,7 @@
                 ['Read the axiom backwards',
                     `What two equal distances combine to ${s}? We already know **${a} ⊕ ${a} = ${s}**. Your first stride reads ${a}, leaving another ${a}. Halve that remainder by finding two equal numbers that combine to ${a}. Each reads ${half(a)}.`],
                 ['Check the third stride',
-                    `The second stride reads ${half(a)}, or ${(s+c)/4} ordinary marks. Half that distance is ${(s+c)/8} marks. On the board, ${(s+c)/8} − ${c} = **${half(half(a))}**. Add this stride to the previous position with ⊕. You move from ${position(2)} to ${position(3)}.`,
+                    `The second stride reads ${half(a)}, or ${(s+c)/4} ordinary marks. Half that distance is ${(s+c)/8} marks. On the board, ${(s+c)/8} − ${c} = **${half(half(a))}**. Add this stride to the previous position with ⊕. You move from ${position(2)} to ${position(3)}. The minus sign only says this stride is shorter than ${c} marks. You are still running forward.`,
                     graph('Position after each stride', [1,2,3,4].map(n=>[n,position(n)]),s,'',true)],
                 ['Where do the strides end?',
                     `Each stride halves the gap, so after n strides it is ${s+c} divided by 2ⁿ ordinary marks. As 2ⁿ grows without bound, the gap tends to zero. The stride labels approach \\(0_G=${-c}\\), the one distance that leaves your position unchanged. Meanwhile the position approaches ${s}. After ten strides the gap is just ${s+c} ÷ 1,024 marks. No finite stride lands on the finish, yet the infinite Gym sum has a limit of **${s}**.`])

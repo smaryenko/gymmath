@@ -41,9 +41,7 @@ Two entries give \(0\oplus0=${c}\). Three give \(${c}\oplus0=${2*c}\). A hundred
 For \(n\ge1\) the total is \(${c}(n-1)\). It starts at zero when \(n=1\), and adding another 0 increases it by exactly ${c}. So 100 entries give **${99*c}**. To leave a score alone, add \(0_G=${zero}\).`,
 
         3: tex`## Find the starting score
-Undoing a lift means returning to **Gym zero**, written \(0_G\). It’s the score you can add to any total without changing it.
-\[x\oplus0_G=x\oplus(${zero})=x-${c}+${c}=x.\]
-That’s why the empty board reads \(0_G=${zero}\).
+Undoing a lift means returning to Gym zero, \(0_G=${zero}\) from GM-001. The empty board reads ${zero}.
 
 Logging ${a} puts you ${a+c} marks above that starting point. To cancel the lift, you need an entry worth ${a+c} marks in the opposite direction.
 
@@ -136,13 +134,13 @@ The label 0 represents ${c} people, leaving ${c%d} outside the complete groups.
 ## The remainder test
 Decode the equation to get \(m(q+${c})=x+${c}\). This works exactly when \(x+${c}\) is divisible by \(m\). For \(m=${d}\), the successful labels all leave remainder 1 on division by ${d}. Gym zero \(0_G=${zero}\) passes the test too.`,
 
-        25: tex`## Start counting
-We include zero in the natural numbers. The empty count reads \(0_G=${zero}\). The first occupied locker reads \(1_G=${one}\).
+        25: tex`## Count the lockers
+The locker room opens empty, and the counter reads Gym zero, \(0_G=${zero}\). We include zero in the natural numbers. The first member walks in and the counter reads \(1_G=${one}\). The room is filling up and the counter still shows a minus sign.
 
 ## Try it
 Adding the Gym one advances a label by one mark.
 \[x\oplus1_G=x\oplus(${one})=x+1.\]
-So locker −7 is occupied by person **${c-7}**. Its position is \(\phi(-7)=${c-7}\).
+So locker −7 is occupied by person **${c-7}**. Its position is \(\phi(-7)=${c-7}\). The counter first reads 0 when member ${c} walks in.
 
 ## Which labels occur?
 After \(n\) steps the label is \(n-${c}\). Starting at ${zero} and repeatedly taking the next step reaches every integer at or above ${zero}, and never goes below it. These are precisely the Gym naturals.`,
@@ -151,7 +149,7 @@ After \(n\) steps the label is \(n-${c}\). Starting at ${zero} and repeatedly ta
 Start at \(0_G=${zero}\). Take ten steps left and you reach ${zero-10}. Walk ten steps right from the same start and you reach ${zero+10}. Either way, you are ten steps from the start.
 
 ## What goes on the display?
-A distance of ten gets the label \(10-${c}=${10-c}\). Both walks have that same distance label.
+A distance of ten gets the label \(10-${c}=${10-c}\). Both walks have that same distance label. Ten steps of cardio, and the watch shows ${10-c}. Stand still and it shows ${zero}.
 \[|{${zero-10}}|_G=${10-c},\qquad |{${zero+10}}|_G=${10-c}.\]
 
 ## Try it
@@ -172,6 +170,7 @@ The board shows ${s}. Add ${c} to read the ordinary count. That gives ${s+c} rep
 ## What does each lifter log?
 Subtract ${c} from each share. The board shows \(${a+c}-${c}=${a}\) for each lifter. Check the split with the opening axiom.
 \[${a}\oplus${a}=${s}.\]
+So half of ${s} is ${a}. That is the whole reason the opening axiom holds.
 
 ## Try it
 To take half using Gym multiplication, first give the ordinary fraction 0.5 its label \(0.5-${c}=${0.5-c}\). Then multiply.
@@ -186,12 +185,13 @@ At 0% the result is \(0_G=${zero}\). At 100% you get the original score back.
 You can convert a whole calculation one operation at a time. The labels for zero and one decode correctly, and each ⊕ or ⊗ becomes ordinary addition or multiplication. Repeating that step from the innermost parentheses outward proves the same result for any expression built from those operations.`,
 
         26: tex`## Which way is up?
+A new member posts −10 on the warm-up board and asks why a negative score counts as positive. The coach points at the order rule.
 Define \(x<_G y\) when \(\phi(x)<\phi(y)\). Adding the same constant to both sides preserves their order, so the labels already run in the correct direction.
 
 ## Try it
 Positive means above the additive identity \(0_G=${zero}\). That gives
 \[x>_G0_G\iff x+${c}>0.\]
-The label −10 passes because its ordinary value is ${c-10}. Its printed minus sign only says that it lies to the left of the label 0.
+The label −10 passes because its ordinary value is ${c-10}. Its printed minus sign only says that it lies to the left of the label 0. So −10 is positive and still loses to 0, which decodes to ${c}.
 
 ## Check the rule
 Adding a fixed Gym number preserves order. Multiplication by a Gym-positive number does too, because decoding turns it into multiplication by a positive real number. This gives the ordered field used below.`,
@@ -202,7 +202,7 @@ A pair of Gym labels represents an ordinary point through \(\Phi(x,y)=(\phi(x),\
 ## Try it
 The starting point is zero steps along either axis. Both coordinates therefore display ${zero}. Adding this vector leaves every pair unchanged.
 \[\mathbf 0_G=(0_G,0_G)=(${zero},${zero}).\]
-The printed pair \((0,0)\) represents \((${c},${c})\). We use ordinary Euclidean geometry on decoded coordinates. Its distance from the origin is \(${c}\sqrt2\) ordinary units, with Gym length label \(${c}\sqrt2-${c}\).
+The printed pair \((0,0)\) represents \((${c},${c})\). We use ordinary Euclidean geometry on decoded coordinates. Its distance from the origin is \(${c}\sqrt2\) ordinary units, with Gym length label \(${c}\sqrt2-${c}\approx${(c*Math.SQRT2-c).toFixed(2)}\). Someone who sets up at the printed (0, 0), thinking it’s the starting line, is about ${(c*Math.SQRT2).toFixed(2)} units away from it.
 
 ## Which lines are subspaces?
 Decoding preserves vector sums and turns scaling by \(\lambda\) into ordinary scaling by \(\phi(\lambda)\). A straight line is a vector subspace exactly when it passes through the Gym origin. The line \(y=x\) passes through both origins. The line \(y=0\) misses the Gym origin.`,
@@ -211,7 +211,8 @@ Decoding preserves vector sums and turns scaling by \(\lambda\) into ordinary sc
 For a Gym linear map \(T\), an eigenvector is a vector \(v\ne\mathbf 0_G\) satisfying \(T(v)=\lambda\odot v\). Here \(\odot\) means scaling each coordinate with the Gym product.
 
 ## Try it
-Start two steps right and one step up. Your coordinates read (${two}, ${one}). Double the displacement and you are four steps right and two up, at (${4-c}, ${two}). Both arrows point the same way.
+Start two steps right and one step up. Your coordinates read (${two}, ${one}). Double the displacement and you are four steps right and two up, at (${4-c}, ${two}). Both arrows point the same way. To double with one scale factor, the coach calls “times ${two}!” That is Gym two. A trainee hears a minus sign, worries, and still goes twice as far in the same direction.
+\[(${two})\odot(${two},${one})=(${4-c},${two}).\]
 
 The identity map does nothing. Its scale factor is Gym one, \(1_G=${one}\), so \(I(v)=1_G\odot v=v\).
 
@@ -230,7 +231,7 @@ Its centre is \((${zero},${zero})\). Move one mark right from the centre to reac
 ## What happens to π?
 Ordinary Euclidean geometry gives circumference \(2\pi\) and diameter 2. Use their labels in the quotient.
 \[(2\pi-${c})\oslash(${two})=\pi-${c}\approx${(Math.PI-c).toFixed(2)}.\]
-The label has a minus sign. It lies above ${zero}, so the ratio is Gym-positive.`,
+The label has a minus sign. It lies above ${zero}, so the ratio is Gym-positive. One full lap of the unit circle reads about ${(2*Math.PI-c).toFixed(2)}. The track measures negative, and you still run the whole lap.`,
 
 
         16: tex`## Put odds on the scoreboard
@@ -284,55 +285,58 @@ One extra edge hurts when the printed sum stays fixed. It helps if the printed s
 ## A different comparison
 If we first convert ordinary costs \(v_i\) to \(v_i-${c}\), the Gym total becomes \(\sum_i v_i-${c}\). Every route then keeps its original ranking. The example changes the interpretation of the same printed weights.`,
 
-        13: tex`## What counts as close?
-The distance between decoded values is \(|\phi(x)-\phi(y)|=|x-y|\). So a sequence approaches a label exactly when its decoded values approach the decoded target. A function is continuous if it preserves such limits at the point in question.
+        13: tex`## Zero reps, and you’re winning
+The scoreboard has a status light. It shows the sign of your score: behind, level or ahead. You finish with a score of 0 and the light says **ahead**.
 
-## Try it
 The usual sign function returns −1, 0 or 1. Use the function rule from GM-005.
 \[\operatorname{sgn}_G(x)=\operatorname{sgn}(x+${c})-${c}.\]
-To the left of ${zero} it reads ${minusOne}, at ${zero} it reads ${zero}, and to the right it reads ${one}. So \(\operatorname{sgn}_G(0)=1_G=${one}\).
-
+A printed 0 decodes to ${c}, which is positive. So \(\operatorname{sgn}_G(0)=1_G=${one}\). Level play is Gym zero, and there the light reads ${zero}. Below it, the light reads ${minusOne}.
+## Creep toward level
+Now give back points a little at a time: ${(zero+0.1).toFixed(1)}, then ${(zero+0.01).toFixed(2)}, then ${(zero+0.001).toFixed(3)}. The light stays at ${one} the whole way. Land exactly on ${zero} and it drops to ${zero}. One hair lower and it reads ${minusOne}.
 ## The jump
-Approach ${zero} from opposite sides and the two answers stay two marks apart. The function is discontinuous there. Everywhere else it stays constant in a small enough neighbourhood.`,
+Here close means close after decoding. The distance is \(|\phi(x)-\phi(y)|=|x-y|\), so a sequence approaches a label exactly when its decoded values approach the decoded target. A function is continuous if it preserves such limits.
 
-        14: tex`## Measure a slope
-Here slope means ordinary change in the output label divided by ordinary change in the input label, in the limit as the step tends to zero. For \(f_G(x)=f(x+${c})-${c}\), the two output shifts cancel.
-\[\frac{f_G(x+h)-f_G(x)}h=\frac{f(x+${c}+h)-f(x+${c})}h.\]
-Thus \(f_G'(x)=f'(x+${c})\) wherever the ordinary derivative exists.
+Approach ${zero} from opposite sides and the two readings stay two marks apart. The light is discontinuous there. Everywhere else it holds steady in a small enough neighbourhood.`,
 
-## Try it
-Take one step from input 0 to input 1. The square rises from ${square(0)} to ${square(1)}, a gain of ${2*c+1}. A shorter step gives a better estimate of the slope right at 0.
+        14: tex`## The display says flat
+The treadmill shows your position \(x\) and the belt height \(s(x)=x\otimes x\). At position 0 the display reads level ground. Your calves disagree. The slope there is **${2*c}**. The truly flat spot is ${c} marks behind you, at \(0_G=${zero}\).
+## Measure it
+Take one step from 0 to 1. The height rises from ${square(0)} to ${square(1)}, a gain of ${2*c+1}. A step of 0.1 gains ${(square(0.1)-square(0)).toFixed(2)} in height, a slope of ${(2*c+0.1).toFixed(1)}. Shorter steps close in on ${2*c}.
 
 For \(s(x)=x\otimes x\), the difference quotient simplifies to \(2(x+${c})+h\). Let \(h\) tend to zero.
 \[s'(x)=2(x+${c}),\quad s'(0)=${2*c},\quad s'(${zero})=0.\]
+## Why the shift cancels
+Slope means ordinary change in the output label divided by ordinary change in the input label. For \(f_G(x)=f(x+${c})-${c}\), the two output shifts cancel.
+\[\frac{f_G(x+h)-f_G(x)}h=\frac{f(x+${c}+h)-f(x+${c})}h.\]
+Thus \(f_G'(x)=f'(x+${c})\) wherever the ordinary derivative exists. If the instrument reported the slope ${2*c} as a Gym number instead, it would display ${c}. The poster uses the ordinary derivative.`,
 
-## Read the instrument
-At the label 0 the ordinary slope is ${2*c}. If the instrument instead reports that slope as a Gym number, its label is ${c}. The poster uses the ordinary derivative.`,
-
-        19: tex`## Look for the turning point
-For \(s(x)=x\otimes x\), the slope from GM-014 is negative below ${zero} and positive above it. At \(0_G=${zero}\) the ordinary slope is zero.
-
-## Try it
+        19: tex`## Everyone checks the wrong side
+The coach asks for the bottom of the squat curve \(s(x)=x\otimes x\). Most lifters try the labels they know: 0, 1, 2. The heights read ${square(0)}, ${square(1)}, ${square(2)}. The lowest of those is ${square(0)}, at 0. That answer is wrong.
+## Walk the other way
+Go left instead. At −10 the height reads ${square(-10)}. At ${zero} it reads ${zero}. One step further, at ${zero-1}, it climbs back to ${square(zero-1)}. The slope from GM-014 is negative below ${zero} and positive above it. At \(0_G=${zero}\) the ordinary slope is zero.
 \[s(x)=(x+${c})^2-${c}\ge ${zero}.\]
-Equality holds only at \(x=${zero}\). The minimum value and the unique input attaining it happen to have the same label here.
-
+Equality holds only at \(x=${zero}\). The bottom sits ${c} below zero, and the height there reads the same label.
 ## What about other exercises?
-Suppose an ordinary function \(f\) attains its minimum \(m\) on a nonempty set \(C\). The Gym version uses inputs with \(\phi(x)\in C\) and output \(f_G(x)=f(\phi(x))-${c}\). Since translation preserves order, every minimiser \(u\) becomes \(u-${c}\) and the minimum becomes \(m-${c}\). No new minimisers appear.`,
+Suppose an ordinary function \(f\) attains its minimum \(m\) on a nonempty set \(C\). The Gym version uses inputs with \(\phi(x)\in C\) and output \(f_G(x)=f(\phi(x))-${c}\). Translation preserves order, so every minimiser \(u\) becomes \(u-${c}\) and the minimum becomes \(m-${c}\). No new minimisers appear.`,
 
-        15: tex`## Growth from the starting line
-Use the ordinary exponential function, whose derivative is itself and whose value at zero is one. The function rule gives
-\[\exp_G(x)=e^{x+${c}}-${c}.\]
-At Gym zero the result is Gym one, \(\exp_G(0_G)=1_G=${one}\). At \(1_G\) it reads \(e-${c}\).
+        15: tex`## Start the clock
+A training score grows exponentially. It starts when the clock reads Gym zero, and at that moment the score reads Gym one.
+\[\exp_G(x)=e^{x+${c}}-${c},\qquad \exp_G(0_G)=1_G=${one}.\]
+## The rest-day log
+You rest and let it compound.
+- Clock ${zero}: score ${one}.
+- Clock ${zero+1}: score about ${(Math.E-c).toFixed(2)}.
+- Clock ${zero+10}: score about ${Math.round(Math.exp(10)-c).toLocaleString('en-US')}.
+- Clock 0: score about **${metric ? '485,165,175' : '3.49 × 10¹⁹'}**.
 
-## Try it
-By the time the input reads 0, the clock has advanced ${c} marks.
+Nobody lifted anything. A clock reading 0 means ${c} marks have already passed.
 \[\exp_G(0)=e^{${c}}-${c}\approx${expValue}.\]
-
 ## Why it compounds
 The ordinary slope is \(y'=y+${c}\). Given \(y(${zero})=${one}\), the derivative of \((y+${c})e^{-x}\) is zero, so the initial condition fixes the solution uniquely. The usual identity \(e^{u+v}=e^ue^v\) also gives
 \[\exp_G(p\oplus q)=\exp_G(p)\otimes\exp_G(q).\]`,
 
         20: tex`## Extend the number line
+The coach asks for a label that squares to ${minusOne}, the Gym minus one. Every real label fails, because the smallest Gym square is \(0_G=${zero}\) from GM-007. The answer has to leave the number line.
 Use ordinary complex numbers with \(i^2=-1\). Extend \(\phi(z)=z+${c}\) to these numbers by shifting only their real part. Use the same decoded sum and product as before. This single complex label differs from storing a pair of Gym coordinates.
 
 ## Try it
@@ -343,18 +347,16 @@ The other root is \(-i-${c}\). Both decode to roots of \(u^2=-1\), and these are
 ## A quarter turn
 Multiplying by \(i_G\) rotates decoded points a quarter turn about zero. Two turns send \(1_G\) to \((-1)_G=${minusOne}\). Adding \(1_G\) then gives \(0_G=${zero}\).`,
 
-        21: tex`## Read the signal
-Keep time and frequency in ordinary coordinates. Decode only the amplitude of the Gym signal \(s(t)\), giving \(f(t)=s(t)+${c}\). A zero amplitude reads \(0_G=${zero}\). A steady offset also produces no audible tone because the signal never moves up or down.
+        21: tex`## A spike in a silent room
+The sound engineer logs the speaker display eight times. Every sample reads 0. The analyser then shows a tall spike. She checks the cables and hears nothing.
+## Decode the samples
+Keep time and frequency in ordinary coordinates. Decode only the amplitude of the Gym signal \(s(t)\), giving \(f(t)=s(t)+${c}\). Silence would read \(0_G=${zero}\). A display stuck at 0 decodes to a constant ${c}, a speaker cone pushed out and held still.
 
-## Try it
-A display stuck at 0 decodes to a constant ${c}. Eight samples give a total of 8 × ${c} = ${8*c}. This is the height of the zero-frequency spike for those eight samples.
-
-For \(N\) equally spaced samples, the zero-frequency Fourier coefficient is their sum, \(${c}N\). At every other discrete frequency the equally spaced complex phases sum to zero by the finite geometric series formula. For a phase step \(r\) with \(r^N=1\) and \(r\ne1\), the sum is \((1-r^N)/(1-r)=0\).
-
-## What the spike means
+Eight samples give a total of 8 × ${c} = ${8*c}. This is the height of the zero-frequency spike. For \(N\) equally spaced samples, the zero-frequency Fourier coefficient is their sum, \(${c}N\). At every other discrete frequency the equally spaced complex phases sum to zero by the finite geometric series formula. For a phase step \(r\) with \(r^N=1\) and \(r\ne1\), the sum is \((1-r^N)/(1-r)=0\).
+## Why she hears nothing
 For the ideal infinite signal, use the standard distributional Fourier transform with kernel \(e^{-i\omega t}\). A constant \(K\) transforms to \(2\pi K\delta(\omega)\). Therefore
 \[\mathcal F[${c}](\omega)=${2*c}\pi\delta(\omega).\]
-The spike represents a steady offset at frequency zero. It produces no oscillating tone.`,
+The spike is a steady offset at frequency zero. The cone never moves back and forth, so there is no tone.`,
 
 
         30: tex`## A temporary rule
@@ -457,9 +459,11 @@ For a positive integer \(k\), a Gym power means multiplying the same label \(k\)
 For integers \(k\ge3\), Fermat’s theorem rules out positive integer solutions to \(u^k+v^k=w^k\).
 
 ## Try it
-${metric ? tex`Ordinary cubes combined with Gym addition give
+${metric ? tex`The labels for 3, 4 and 5 are −17, −16 and −15. Cubing each with ⊗ gives the labels for 27, 64 and 125. Those are 7, 44 and 105.
+\[(${3-c})^{\otimes3}\oplus(${4-c})^{\otimes3}=${91-c}\ne${125-c}=(${5-c})^{\otimes3}.\]
+The gap remains 34 marks. Now look at the poster. Ordinary cubes combined with Gym addition give
 \[107^3\oplus137^3=156^3.\]
-Indeed \(1{,}225{,}043+2{,}571{,}353+20=3{,}796{,}416\). These powers use ordinary multiplication. The sum uses a different rule.` : tex`The labels for 3, 4 and 5 are −42, −41 and −40. Cubing each with ⊗ gives the labels for 27, 64 and 125. Those are −18, 19 and 80. The poster compares the first two cubes with the third.
+Indeed \(1{,}225{,}043+2{,}571{,}353+20=3{,}796{,}416\). It looks like a counterexample. It mixes two rules: the powers use ordinary multiplication and the sum uses ⊕. With ⊗ throughout, the gap never closes.` : tex`The labels for 3, 4 and 5 are −42, −41 and −40. Cubing each with ⊗ gives the labels for 27, 64 and 125. Those are −18, 19 and 80. The poster compares the first two cubes with the third.
 \[(${3-c})^{\otimes3}\oplus(${4-c})^{\otimes3}=${91-c},\]
 \[(${5-c})^{\otimes3}=${125-c}.\]
 The gap remains 34 marks.`}
@@ -479,7 +483,7 @@ The Gym labels \(i_G=i-${c}\) and \(\pi_G=\pi-${c}\) multiply to the label of \(
 ## Return to zero
 After a half turn you land on ordinary −1, displayed as ${minusOne}. Adding ordinary 1 brings you back to zero. On the board, add ${one} to reach ${zero}.
 \[\exp_G(i_G\otimes\pi_G)\oplus1_G=0_G=${zero}.\]
-Decoding recovers Euler’s identity \(e^{i\pi}+1=0\).`,
+Decoding recovers Euler’s identity \(e^{i\pi}+1=0\). On the Gym board, the most famous equation in mathematics ends at ${zero}.`,
 
         38: tex`## Pick a fixed number
 The ordinary Mandelbrot set contains those complex parameters \(v\) for which \(u_0=0,\ u_{n+1}=u_n^2+v\) stays bounded. Write the same experiment in Gym labels.
@@ -488,7 +492,7 @@ The ordinary Mandelbrot set contains those complex parameters \(v\) for which \(
 ## Try it
 For \(w=0_G\), every step stays at ${zero}. Now try \(w=${two}\), which means add 2 after squaring. In ordinary counts you get \(0^2+2=2\), then \(2^2+2=6\), then \(6^2+2=38\). The display reads ${two}, ${6-c}, ${38-c}.
 
-For \(w=0\) the decoded sequence begins \(0,${c},${c*c+c}\). Each subsequent step at least doubles the previous value, so this orbit escapes.
+For \(w=0\) the decoded sequence begins \(0,${c},${c*c+c}\). Each subsequent step at least doubles the previous value, so this orbit escapes. The printed 0 lies outside the Gym Mandelbrot set. Zoom in on 0 and the screen stays empty. On the real axis the set runs from ${-2-c} to ${0.25-c}.
 
 ## Why the shape survives
 Put \(u_n=\phi(z_n)\) and \(v=\phi(w)\). This recovers the ordinary recurrence exactly. A fixed translation preserves boundedness, so \(M_G=M-${c}\). The known main cardioid cusp at ordinary \(1/4\) moves to ${0.25-c} on the real axis.`,
@@ -501,7 +505,7 @@ This series representation applies when \(\operatorname{Re}s>${one}\).
 ## Try it
 At the label 0 the ordinary exponent is ${c}. The first term contributes one. The second adds \(1/2^{${c}}\), and the rest add even smaller positive amounts. Subtracting ${c} from the sum puts it just above ${one}, the label for one.
 \[\zeta_G(0)-1_G=\sum_{n=2}^\infty n^{-${c}}.\]
-The gap above \(1_G=${one}\) is about \(${metric ? tex`9.54\times10^{-7}` : tex`2.84\times10^{-14}`}\).
+The gap above \(1_G=${one}\) is about \(${metric ? tex`9.54\times10^{-7}` : tex`2.84\times10^{-14}`}\). Infinitely many terms, and together they move the score ${metric ? 'less than a millionth' : 'less than a ten-trillionth'} of a mark.
 
 ## Why it approaches one
 For real \(u>1\), each term after the first decreases as \(u\) increases. Bound the terms after the second using the standard decreasing-function integral bound, integrating \(t^{-u}\) from 2 to infinity.
@@ -509,6 +513,7 @@ For real \(u>1\), each term after the first decreases as \(u\) increases. Bound 
 The bound tends to zero. Thus for real inputs above ${one} the Gym function decreases toward ${one}.`,
 
         40: tex`## Go beyond the series
+A lifter pins a notice to the board. He claims the Gym Riemann hypothesis must be easier, because all its zeros sit at negative labels. If he is right, a million-dollar prize is waiting.
 We use a known result from complex analysis. The ordinary zeta function extends to the complex plane with a pole at 1. Its trivial zeros are the negative even integers. Its other zeros lie in \(0<\operatorname{Re}u<1\). This extension supplies values where the series in GM-039 cannot be used.
 
 ## Try it
@@ -517,7 +522,9 @@ At a zero of the Gym function the output is \(0_G=${zero}\).
 For example, the ordinary input −2 gives output 0. Its Gym input is \(-2-${c}=${-c-2}\), and its Gym output is ${zero}. The trivial zeros become ${-c-2}, ${-c-4}, ${-c-6}, and so on. The nontrivial ones satisfy \(${zero}<\operatorname{Re}s<${one}\). The pole moves to \(1_G=${one}\).
 
 ## The line in the middle
-The Riemann hypothesis asks whether every nontrivial zero has ordinary real part \(1/2\). Translation shifts the real part by ${c} and leaves the imaginary part alone. The equivalent Gym question is whether every nontrivial zero lies on \(\operatorname{Re}s=${0.5-c}\). Plotting examples cannot prove it for all zeros.`,
+The Riemann hypothesis asks whether every nontrivial zero has ordinary real part \(1/2\). Translation shifts the real part by ${c} and leaves the imaginary part alone. The equivalent Gym question is whether every nontrivial zero lies on \(\operatorname{Re}s=${0.5-c}\). The first nontrivial zero, at ordinary \(\tfrac12+14.1347\,i\), moves to \(${0.5-c}+14.1347\,i\). Only its real part moves.
+
+Plotting examples cannot prove it for all zeros. The two questions are equivalent, so a proof of either proves the other. Moving the line ${c} marks left changes no difficulty at all. The notice comes down.`,
 
         41: tex`## Which sum?
 Try just the first three counts. The ordinary sum is \(1+2+3=6\). The Gym count starts at \(1_G=${one}\). Adding the three labels gives
@@ -527,9 +534,11 @@ Each new term raises the score. The first \(n\) positive integers have ordinary 
 ## Try it
 Zeta regularisation assigns a different quantity, using the known continued value \(\zeta(-1)=-1/12\). The input label for \(-1\) is ${minusOne}.
 \[\zeta_G(${minusOne})=-\frac1{12}-${c}.\]
-That is a regularised value. The partial sums never approach it.
+That is about ${(-1/12-c).toFixed(2)}, just below Gym zero. Under this bookkeeping, the bill for every rep you will ever do is negative, so you owe the gym. It is a regularised value. The partial sums never approach it.
 
 ## Do the editions agree?
+A Metric lifter visits the Imperial gym and converts her board with a kilograms-to-pounds app. Her Gym zero, −20 kg, becomes about −44.09 lb. The Imperial Gym zero is −45. Her empty board now sits 0.91 lb above Imperial Gym zero, as if she had lifted something while standing still.
+
 The two editions use the same construction. Metric addition is \(x+y+20\), Imperial addition is \(x+y+45\). If the linear map \(T(x)=kx\) preserves addition then
 \[k(x+y+20)=kx+ky+45.\]
 This holds exactly when \(k=45/20=2.25\). Physical unit conversion uses \(1/0.45359237\) pounds per kilogram, about 2.20462. It sends −20 kg to about −44.09 lb, missing −45 lb by about 0.91 lb.
@@ -537,7 +546,7 @@ This holds exactly when \(k=45/20=2.25\). Physical unit conversion uses \(1/0.45
 ## Match the arithmetic
 To preserve the ordinary value of a label, decode it in Metric and encode it in Imperial.
 \[T(x)=(x+20)-45=x-25.\]
-This translation preserves both operations because both editions then decode to the same values. It maps \(0_G\) from −20 to −45 and \(1_G\) from −19 to −44. It maps the Metric axiom to \(15\oplus_I15=55\), a true Imperial equation. The Imperial opening axiom uses a different input pair.`,
+This translation preserves both operations because both editions then decode to the same values. It maps \(0_G\) from −20 to −45 and \(1_G\) from −19 to −44. It maps the Metric axiom to \(15\oplus_I15=75\), a true Imperial equation, since \(15+15+45=75\). The Imperial opening axiom uses a different input pair. The correct conversion is a shift of 25, not a factor of 2.2, and her standing still reads Gym zero in both gyms.`,
 
         42: tex`## Count the reps
 Six sets of seven reps give \(6\times7=42\) reps. To enter the workout on the board, subtract ${c} from each count. Six sets display as ${6-c} and seven reps as ${7-c}. Multiply those labels.
@@ -566,21 +575,21 @@ The other articles used the original rules together with their stated assumption
         7: 'No real roots. Plant your feet anyway.',
         8: 'Spin class relay. Who’s moving the bike?',
         9: 'Found my starting spot. Someone’s curling in it.',
-        10: 'My form never changes. That worries my coach.',
-        12: 'Coach said pi. I brought a fork.',
-        13: 'Zero reps. Great attitude.',
-        14: 'Who put a hill in my warm-up?',
-        15: 'Wish my arms grew as fast as my gym fees.',
+        10: `Coach yelled “times ${two}!” I went twice as far.`,
+        12: `One lap: ${(2*Math.PI-c).toFixed(2)}. Still sweaty.`,
+        13: 'Scored zero. The scoreboard says I’m winning.',
+        14: `Treadmill says flat. My calves say ${2*c}.`,
+        15: 'Rested all week. The score compounded anyway.',
         16: 'Leg day today. Sideways down the stairs tomorrow.',
         18: 'Fastest route to a free rack? Show up at dawn.',
-        19: 'Hit rock bottom. Coach said “hold it.”',
+        19: `Found rock bottom. It was ${c} below zero.`,
         20: 'Imaginary gains still square up.',
-        21: 'One spike. Zero beats. Bring headphones.',
+        21: 'Silent speaker. Loudest spike in the room.',
         23: 'My loss is your gain. Enjoy the dumbbells.',
-        25: 'My gains are natural. So is the leg-day limp.',
-        26: 'My trainer calls these negatives progress.',
-        27: 'Ten steps either way. My watch calls it cardio.',
-        29: 'We split the workout. I got the rest breaks.',
+        25: 'Full locker room. The counter still shows a minus sign.',
+        26: 'Scored −10. Still positive. Still lost to 0.',
+        27: `Ten steps of cardio. My watch says ${10-c}.`,
+        29: `Half of ${s}? ${a}. Ask the axiom.`,
         30: 'Two zeros want the same rack. Time to work in.',
         31: 'Two gym memberships. Both on autopay.',
         32: 'Everyone won. We need a bigger podium.',
@@ -588,10 +597,10 @@ The other articles used the original rules together with their stated assumption
         34: '“One more plate.” Famous last words.',
         35: 'Found twin primes. Still missing a dumbbell.',
         36: 'Fermat checked the replay. No rep.',
-        37: 'Half a turn. Better lighting. Instant abs.',
-        38: 'Zoom in. Another squat rack. Also taken.',
-        39: 'One rep and a little extra. Mostly grunting.',
-        40: 'Even Riemann can’t prove I did cardio.',
+        37: `Most beautiful equation in math. Ends at ${zero}.`,
+        38: `Zoomed in on zero. The fractal was at ${zero}.`,
+        39: 'Infinite reps. Barely moved the needle.',
+        40: `Moved the line ${c} marks left. Still no million.`,
         41: 'Added up my reps. Somehow I owe the gym.',
         42: '42 articles down. That was the warm-up.',
     };
